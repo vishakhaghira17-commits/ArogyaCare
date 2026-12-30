@@ -9,14 +9,20 @@
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     background-color: #EEF2F6;
     color: #0F172A;
     overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Outfit', 'Noto Sans Devanagari', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  html[lang='hi'] body,
+  html[lang='hi'] .font-display {
+    line-height: 1.5;
   }
 
   ::-webkit-scrollbar {

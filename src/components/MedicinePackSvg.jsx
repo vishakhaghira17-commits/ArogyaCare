@@ -39,7 +39,7 @@ export function MedicinePackSvg({ medicine, className = '' }) {
           <rect x="16" y="14" width="148" height="26" rx="10" fill={cat.color} />
           <rect x="16" y="28" width="148" height="12" fill={cat.color} />
           {isRx && <rect x="150" y="14" width="4" height="92" fill="#e11d48" opacity="0.85" />}
-          <text x="27" y="31" fill="#ffffff" fontSize="9.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="27" y="31" fill="#ffffff" fontSize="9.5" fontWeight="700" fontFamily="Outfit, sans-serif">
             {shortBrand.slice(0, 15)}
           </text>
           <text x="27" y="51" fill="#475569" fontSize="6.5" fontWeight="600" fontFamily="Inter, sans-serif">
@@ -64,7 +64,7 @@ export function MedicinePackSvg({ medicine, className = '' }) {
           <rect x="16" y="15" width="148" height="24" rx="10" fill={cat.color} />
           <rect x="16" y="28" width="148" height="11" fill={cat.color} />
           {isRx && <rect x="150" y="15" width="4" height="90" fill="#e11d48" opacity="0.88" />}
-          <text x="27" y="31" fill="#ffffff" fontSize="9.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="27" y="31" fill="#ffffff" fontSize="9.5" fontWeight="700" fontFamily="Outfit, sans-serif">
             {shortBrand.slice(0, 15)}
           </text>
           {/* Two-tone capsules */}
@@ -89,7 +89,7 @@ export function MedicinePackSvg({ medicine, className = '' }) {
           <rect x="22" y="24" width="116" height="24" fill={cat.color} />
           <rect x="22" y="92" width="116" height="14" fill={cat.packBg} />
           {isRx && <rect x="128" y="24" width="4" height="82" fill="#e11d48" />}
-          <text x="30" y="40" fill="#ffffff" fontSize="9.2" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="30" y="40" fill="#ffffff" fontSize="9.2" fontWeight="700" fontFamily="Outfit, sans-serif">
             {shortBrand.slice(0, 14)}
           </text>
           <text x="30" y="61" fill="#0f172a" fontSize="10" fontWeight="800" fontFamily="Inter, sans-serif">
@@ -110,7 +110,7 @@ export function MedicinePackSvg({ medicine, className = '' }) {
           {/* Carton beside bottle */}
           <rect x="36" y="18" width="52" height="88" rx="4" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2" />
           <rect x="36" y="18" width="52" height="22" rx="3" fill={cat.color} />
-          <text x="42" y="32" fill="#fff" fontSize="6.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="42" y="32" fill="#fff" fontSize="6.5" fontWeight="700" fontFamily="Outfit, sans-serif">
             {shortBrand.slice(0, 9)}
           </text>
           <text x="42" y="54" fill="#0f172a" fontSize="7" fontWeight="700" fontFamily="Inter, sans-serif">
@@ -149,7 +149,7 @@ export function MedicinePackSvg({ medicine, className = '' }) {
           <text x="70" y="73" fill={cat.accent} fontSize="6.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             200
           </text>
-          <text x="66" y="96" fill="#ffffff" fontSize="6.8" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="66" y="96" fill="#ffffff" fontSize="6.8" fontWeight="700" fontFamily="Outfit, sans-serif">
             MDI • 120D
           </text>
         </svg>
@@ -187,7 +187,7 @@ export function MedicinePackSvg({ medicine, className = '' }) {
             {/* Tube body */}
             <path d="M30 45 L126 51 V71 L30 77 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2" />
             <path d="M30 45 L126 51 V59 L30 57 Z" fill={cat.color} />
-            <text x="40" y="68" fill="#0f172a" fontSize="8" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+            <text x="40" y="68" fill="#0f172a" fontSize="8" fontWeight="700" fontFamily="Outfit, sans-serif">
               {shortBrand.slice(0, 13)}
             </text>
             {/* Shoulder & cap */}
