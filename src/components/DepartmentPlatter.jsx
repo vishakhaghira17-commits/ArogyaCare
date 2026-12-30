@@ -77,23 +77,18 @@ export function ConcentricAllInOnePlate({ activeRing, onPickDish, getLabel }) {
             className="group relative flex flex-col items-center focus:outline-none cursor-pointer transition-opacity duration-200"
           >
             <span
-              className={`${sizeClass} rounded-full p-0.5 sm:p-1 shadow-[0_6px_18px_rgba(15,23,42,0.15),inset_0_2px_4px_rgba(255,255,255,0.9)] flex items-center justify-center`}
+              className={`${sizeClass} rounded-full overflow-hidden shadow-[0_6px_16px_rgba(15,23,42,0.16)] flex items-center justify-center`}
               style={{
-                background: 'linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 100%)',
-                border: `2.5px solid ${item.ring}`,
+                backgroundColor: item.bg,
+                border: `1px solid ${item.ring}`,
               }}
             >
-              <span
-                className="w-full h-full rounded-full overflow-hidden ring-1 ring-white/90"
-                style={{ backgroundColor: item.bg }}
-              >
-                <img
-                  src={item.img}
-                  alt={item.label}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </span>
+              <img
+                src={item.img}
+                alt={item.label}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
             </span>
 
             <span className="hidden sm:inline-block mt-1 px-1.5 py-0.5 rounded-full bg-white/95 border border-[#E2E8F0] shadow-sm text-[9px] md:text-[10px] font-bold text-[#0F172A] group-hover:text-[#0D9488] group-hover:border-[#0D9488] whitespace-nowrap leading-none">
@@ -111,18 +106,18 @@ export function ConcentricAllInOnePlate({ activeRing, onPickDish, getLabel }) {
       <div className="relative w-full max-w-[820px] mx-auto aspect-square">
         <div
           aria-hidden="true"
-          className="absolute inset-0 rounded-full shadow-[0_26px_64px_rgba(10,92,97,0.18),inset_0_4px_20px_rgba(255,255,255,0.95),inset_0_-10px_28px_rgba(15,23,42,0.06)] border-[6px] sm:border-[10px] border-white"
+          className="absolute inset-0 rounded-full shadow-[0_22px_54px_rgba(10,92,97,0.16),inset_0_4px_18px_rgba(255,255,255,0.95)] border-[3px] sm:border-[6px] border-white"
           style={{
             background:
               'radial-gradient(circle at 50% 44%, #FFFFFF 0%, #F8FAFC 34%, #EFF6FF 58%, #E6FAF7 80%, #CCFBF1 100%)',
           }}
         />
 
-        <div aria-hidden="true" className="absolute inset-[6.5%] rounded-full border-2 border-dashed border-[#F97316]/30 pointer-events-none" />
-        <div aria-hidden="true" className="absolute inset-[19.5%] rounded-full border-2 border-dashed border-[#2563EB]/30 pointer-events-none" />
-        <div aria-hidden="true" className="absolute inset-[32.5%] rounded-full border-2 border-dashed border-[#0D9488]/35 pointer-events-none" />
+        <div aria-hidden="true" className="absolute inset-[5.5%] rounded-full border border-dashed border-[#F97316]/30 pointer-events-none" />
+        <div aria-hidden="true" className="absolute inset-[20%] rounded-full border border-dashed border-[#2563EB]/30 pointer-events-none" />
+        <div aria-hidden="true" className="absolute inset-[32.5%] rounded-full border border-dashed border-[#0D9488]/35 pointer-events-none" />
 
-        {/* OUTER RING (12 Departments — r = 43.5%, CW) */}
+        {/* OUTER RING (12 Departments — r = 44.5%, CW) */}
         <div className="absolute inset-0 plate-orbit-outer pointer-events-none">
           <div className="relative w-full h-full pointer-events-none">
             {DEPARTMENTS_RING_12.map((item, i) =>
@@ -130,15 +125,15 @@ export function ConcentricAllInOnePlate({ activeRing, onPickDish, getLabel }) {
                 item,
                 i,
                 DEPARTMENTS_RING_12.length,
-                43.5,
+                44.5,
                 'plate-dish-outer',
-                'w-7 h-7 sm:w-[56px] sm:h-[56px] md:w-[68px] md:h-[68px]'
+                'w-[42px] h-[42px] sm:w-[74px] sm:h-[74px] md:w-[92px] md:h-[92px]'
               )
             )}
           </div>
         </div>
 
-        {/* MIDDLE RING (6 Chronic Care — r = 30.5%, CCW) */}
+        {/* MIDDLE RING (6 Chronic Care — r = 30%, CCW) */}
         <div className="absolute inset-0 plate-orbit-ccw pointer-events-none">
           <div className="relative w-full h-full pointer-events-none">
             {CHRONIC_RING_6.map((item, i) =>
@@ -146,9 +141,9 @@ export function ConcentricAllInOnePlate({ activeRing, onPickDish, getLabel }) {
                 item,
                 i,
                 CHRONIC_RING_6.length,
-                30.5,
+                30,
                 'plate-dish-ccw',
-                'w-7 h-7 sm:w-[56px] sm:h-[56px] md:w-[68px] md:h-[68px]'
+                'w-[38px] h-[38px] sm:w-[70px] sm:h-[70px] md:w-[86px] md:h-[86px]'
               )
             )}
           </div>
@@ -164,14 +159,14 @@ export function ConcentricAllInOnePlate({ activeRing, onPickDish, getLabel }) {
                 WELLNESS_RING_6.length,
                 17.5,
                 'plate-dish-cw',
-                'w-6 h-6 sm:w-[50px] sm:h-[50px] md:w-[60px] md:h-[60px]'
+                'w-[34px] h-[34px] sm:w-[62px] sm:h-[62px] md:w-[76px] md:h-[76px]'
               )
             )}
           </div>
         </div>
 
         {/* Center Seal Bowl */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[56px] h-[56px] sm:w-[116px] sm:h-[116px] md:w-[132px] md:h-[132px] rounded-full bg-gradient-to-br from-[#0D9488] via-[#0A5C61] to-[#064E4B] p-1 sm:p-1.5 shadow-[0_12px_28px_rgba(6,78,75,0.35)] border-2 sm:border-[3px] border-white flex items-center justify-center text-center pointer-events-none">
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[46px] h-[46px] sm:w-[112px] sm:h-[112px] md:w-[128px] md:h-[128px] rounded-full bg-gradient-to-br from-[#0D9488] via-[#0A5C61] to-[#064E4B] p-1 shadow-[0_10px_24px_rgba(6,78,75,0.32)] border-2 border-white flex items-center justify-center text-center pointer-events-none">
           <div className="w-full h-full rounded-full border border-white/30 flex flex-col items-center justify-center px-1 sm:px-1.5 text-white">
             <ShieldCheck className="w-3 h-3 sm:w-5 sm:h-5 text-[#99F6E4] mb-0.5 shrink-0" />
             <div className="font-display text-[7px] sm:text-[11px] md:text-xs font-extrabold leading-tight line-clamp-2">

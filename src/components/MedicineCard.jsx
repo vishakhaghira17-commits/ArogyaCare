@@ -47,8 +47,8 @@ export function MedicineCard({
     medicine.mrp > 0 ? Math.max(0, Math.round(((medicine.mrp - medicine.ptc) / medicine.mrp) * 100)) : 0
   const rupeeDiff = Math.max(0, medicine.mrp - medicine.ptc)
 
-  // On mobile/touch: AUTOMATICALLY flip the medicine card 180° when scrolled into view,
-  // then pop up the corner "Click medicine to view details" badge!
+  // On mobile/touch: take 2 smooth FLIPS (Front -> Back -> Front) as soon as you scroll onto the card,
+  // then pop up the Coral corner badge "Click to view details ↗"!
   useEffect(() => {
     if (isDesktop || reduce) return
     if (!inView) {
@@ -56,11 +56,13 @@ export function MedicineCard({
       setShowCornerHint(false)
       return
     }
-    const delay = 140 + (index % 4) * 90
-    const flipTimer = window.setTimeout(() => setFlipped(true), delay)
-    const hintTimer = window.setTimeout(() => setShowCornerHint(true), delay + 460)
+    const startDelay = 120 + (index % 4) * 80
+    const flip1Timer = window.setTimeout(() => setFlipped(true), startDelay)
+    const flip2Timer = window.setTimeout(() => setFlipped(false), startDelay + 680)
+    const hintTimer = window.setTimeout(() => setShowCornerHint(true), startDelay + 1280)
     return () => {
-      window.clearTimeout(flipTimer)
+      window.clearTimeout(flip1Timer)
+      window.clearTimeout(flip2Timer)
       window.clearTimeout(hintTimer)
     }
   }, [inView, isDesktop, reduce, index])
@@ -83,7 +85,7 @@ export function MedicineCard({
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: false, amount: 'some' }}
       transition={{ duration: 0.38, delay: Math.min(index * 0.04, 0.2), ease: [0.22, 1, 0.36, 1] }}
-      className="relative h-[268px] sm:h-[322px] w-full flip-perspective flip-hover-host select-none"
+      className="relative h-[316px] sm:h-[346px] w-full flip-perspective flip-hover-host select-none"
       tabIndex={0}
       role="article"
       aria-label={`${medicine.brand} — ${status.label}`}
@@ -95,9 +97,9 @@ export function MedicineCard({
       }}
       onClick={() => setFlipped((f) => !f)}
     >
-      {/* Mobile auto-flip corner popup badge */}
+      {/* Mobile corner popup badge appearing right after the 2nd flip finishes */}
       <AnimatePresence>
-        {!isDesktop && showCornerHint && flipped && (
+        {!isDesktop && showCornerHint && (
           <motion.button
             type="button"
             initial={{ opacity: 0, scale: 0.7, y: -8 }}
@@ -147,66 +149,64 @@ export function MedicineCard({
           </div>
 
           {/* BACK FACE — Complete Informational Disclosure */}
-          <div className={`flip-face flip-face-back rounded-xl sm:rounded-2xl bg-white border-2 shadow-cardHover flex flex-col justify-between p-2 sm:p-3.5 overflow-hidden ${
+          <div className={`flip-face flip-face-back rounded-xl sm:rounded-2xl bg-white border-2 shadow-cardHover flex flex-col gap-1.5 p-2.5 sm:p-3.5 overflow-hidden ${
             isHospital ? 'border-[#2563EB]' : 'border-[#0D9488]'
           }`}>
-            <div className="space-y-1.5 min-w-0">
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="font-display text-[14px] font-extrabold text-[#0F172A] leading-tight line-clamp-2">
+            <div className="space-y-1 sm:space-y-1.5 min-w-0">
+              <div className="flex items-start justify-between gap-1.5">
+                <h3 className="font-display text-[11.5px] sm:text-[14px] font-extrabold text-[#0F172A] leading-tight line-clamp-1 sm:line-clamp-2">
                   {medicine.brand}
                 </h3>
-                <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold border shrink-0 ${status.pill}`}>
+                <span className={`px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-bold border shrink-0 ${status.pill}`}>
                   {status.short}
                 </span>
               </div>
 
-              <div className="rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-1 text-[10.5px] text-[#1E3A8A] leading-snug line-clamp-2">
+              <div className="rounded-md sm:rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] px-1.5 sm:px-2 py-1 text-[9px] sm:text-[10.5px] text-[#1E3A8A] leading-snug line-clamp-2">
                 <span className="font-bold">Salt:</span> {medicine.genericSalt}
               </div>
 
-              <div className="text-[10.5px] text-[#475569] space-y-0.5 leading-tight pt-0.5">
+              <div className="text-[9px] sm:text-[10.5px] text-[#475569] space-y-0.5 leading-tight">
                 <div className="truncate"><strong className="text-[#0F172A]">Mfr:</strong> {medicine.manufacturer}</div>
-                <div className="flex justify-between gap-2">
-                  <span className="truncate"><strong className="text-[#0F172A]">Pack:</strong> {medicine.packSize}</span>
-                </div>
-                <div className="font-mono text-[10px] text-ink-500">
+                <div className="truncate"><strong className="text-[#0F172A]">Pack:</strong> {medicine.packSize}</div>
+                <div className="font-mono text-[8.5px] sm:text-[10px] text-ink-500 truncate">
                   Batch: {medicine.batchNo} • Exp {medicine.expiry}
                 </div>
               </div>
             </div>
 
             {/* Pricing Transparency Block */}
-            <div className="space-y-1.5 pt-2 border-t border-ink-100">
-              <div className="flex items-baseline flex-wrap gap-x-2 gap-y-0.5 font-mono tnum">
-                <span className="text-[16px] font-extrabold text-[#0F172A]">
+            <div className="mt-auto space-y-1 sm:space-y-1.5 pt-1.5 sm:pt-2 border-t border-ink-100 shrink-0">
+              <div className="flex items-baseline flex-wrap gap-x-1.5 sm:gap-x-2 gap-y-0.5 font-mono tnum">
+                <span className="text-[13px] sm:text-[16px] font-extrabold text-[#0F172A]">
                   {formatINR(isHospital ? medicine.ptc : medicine.mrp)}
                 </span>
                 {isHospital && (
-                  <span className="text-[10.5px] text-ink-400 line-through">
+                  <span className="text-[9px] sm:text-[10.5px] text-ink-400 line-through">
                     {formatINR(medicine.mrp)}
                   </span>
                 )}
                 {pctBelowMrp > 0 && (
-                  <span className="text-[10px] font-bold text-[#DB2777] bg-[#FDF2F8] px-1.5 py-0.5 rounded">
+                  <span className="text-[8.5px] sm:text-[10px] font-bold text-[#DB2777] bg-[#FDF2F8] px-1 sm:px-1.5 py-0.5 rounded">
                     ₹{rupeeDiff.toFixed(0)} / {pctBelowMrp}% {t('belowMrp')}
                   </span>
                 )}
               </div>
 
               {isHospital && (
-                <div className="grid grid-cols-2 gap-1 text-[9.5px] font-mono bg-[#EFF6FF] rounded-lg px-2 py-1 text-[#1D4ED8] tnum">
-                  <div>PTR (Whl): <strong>{formatINR(medicine.ptr)}</strong></div>
-                  <div className="text-right">PTC: <strong>{formatINR(medicine.ptc)}</strong></div>
+                <div className="grid grid-cols-2 gap-1 text-[8.5px] sm:text-[9.5px] font-mono bg-[#EFF6FF] rounded-md sm:rounded-lg px-1.5 sm:px-2 py-0.5 sm:py-1 text-[#1D4ED8] tnum">
+                  <div className="truncate">PTR: <strong>{formatINR(medicine.ptr)}</strong></div>
+                  <div className="text-right truncate">PTC: <strong>{formatINR(medicine.ptc)}</strong></div>
                 </div>
               )}
 
               {/* Actions — STRICTLY Informational */}
-              <div className="grid grid-cols-1 gap-1.5 pt-1">
+              <div className="grid grid-cols-1 gap-1 sm:gap-1.5 pt-0.5">
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.94 }}
                   onClick={handleSave}
-                  className={`relative overflow-hidden w-full py-1.5 px-2.5 rounded-lg text-[11px] font-bold inline-flex items-center justify-center gap-1.5 border transition-colors ${
+                  className={`relative overflow-hidden w-full py-1 sm:py-1.5 px-1.5 sm:px-2.5 rounded-md sm:rounded-lg text-[9.5px] sm:text-[11px] font-bold inline-flex items-center justify-center gap-1 sm:gap-1.5 border transition-colors ${
                     saved
                       ? 'bg-[#FDF2F8] border-[#F472B6] text-[#BE185D]'
                       : 'bg-[#0D9488] border-[#0D9488] text-white hover:bg-[#066A63]'
@@ -223,21 +223,21 @@ export function MedicineCard({
                       />
                     )}
                   </AnimatePresence>
-                  {saved ? <Check className="w-3.5 h-3.5" /> : <ClipboardPlus className="w-3.5 h-3.5" />}
-                  <span>{saved ? t('savedInVisitList') : t('saveToVisitList')}</span>
+                  {saved ? <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" /> : <ClipboardPlus className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />}
+                  <span className="truncate">{saved ? t('savedInVisitList') : t('saveToVisitList')}</span>
                 </motion.button>
 
                 <button
                   type="button"
                   onClick={handleInspect}
-                  className="w-full py-1.5 px-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#2563EB] text-[#1D4ED8] text-[11px] font-bold inline-flex items-center justify-center gap-1 transition-colors"
+                  className="w-full py-1 sm:py-1.5 px-1.5 sm:px-2.5 rounded-md sm:rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#2563EB] text-[#1D4ED8] text-[9.5px] sm:text-[11px] font-bold inline-flex items-center justify-center gap-1 transition-colors"
                 >
-                  <Layers className="w-3 h-3" />
-                  <span>{t('fullInfoSaltMatch')}</span>
+                  <Layers className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
+                  <span className="truncate">{t('fullInfoSaltMatch')}</span>
                 </button>
               </div>
 
-              <div className="md:hidden text-center text-[9.5px] font-semibold text-ink-400">
+              <div className="md:hidden text-center text-[8.5px] leading-none pt-0.5 font-semibold text-ink-400">
                 {t('tapToFlipBack')}
               </div>
             </div>
