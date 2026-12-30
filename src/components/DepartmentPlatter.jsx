@@ -91,7 +91,7 @@ export function ConcentricAllInOnePlate({ activeRing, onPickDish, getLabel }) {
               />
             </span>
 
-            <span className="hidden sm:inline-block mt-1 px-1.5 py-0.5 rounded-full bg-white/95 border border-[#E2E8F0] shadow-sm text-[9px] md:text-[10px] font-bold text-[#0F172A] group-hover:text-[#0D9488] group-hover:border-[#0D9488] whitespace-nowrap leading-none">
+            <span className="inline-block mt-0.5 sm:mt-1 px-1 py-[1px] sm:px-1.5 sm:py-0.5 rounded-full bg-white/95 border border-[#E2E8F0] shadow-sm text-[6.5px] sm:text-[9px] md:text-[10px] font-bold text-[#0F172A] group-hover:text-[#0D9488] group-hover:border-[#0D9488] whitespace-nowrap leading-none max-w-[54px] sm:max-w-none truncate">
               {getLabel(item.label)}
             </span>
           </motion.button>
