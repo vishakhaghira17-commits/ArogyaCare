@@ -285,8 +285,8 @@ export function Header({
                   setTimeout(() => searchInputRef.current?.focus(), 60)
                 }}
                 animate={{
-                  width: isExpanded ? '100%' : 220,
-                  maxWidth: isExpanded ? 500 : 220,
+                  width: isExpanded ? '100%' : 244,
+                  maxWidth: isExpanded ? 500 : 244,
                 }}
                 transition={{ type: 'spring', stiffness: 360, damping: 32 }}
                 className="relative flex items-center h-9 sm:h-10 rounded-full bg-white text-[#0F172A] px-3.5 shadow-sm cursor-text"

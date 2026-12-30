@@ -15,7 +15,7 @@ import { useLanguage } from '../context/LanguageContext'
 const QUICK_FAQS = [
   {
     q: 'How does the Counter Reference List work?',
-    a: 'Tap the circular teal + button on any medicine to save it locally in your Counter List. Show the list or WhatsApp copy at our Hazratganj billing desk — strictly zero online checkout or payment.',
+    a: 'Tap "Save to Visit List" on any medicine card to keep a checklist locally on your phone. Show the list or WhatsApp inquiry copy at our Hazratganj counter — strictly informational, with zero online payment or ordering.',
   },
   {
     q: 'How can I verify Form 20/21 licences and the pharmacist?',

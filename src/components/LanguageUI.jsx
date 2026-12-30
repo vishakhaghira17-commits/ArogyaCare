@@ -58,62 +58,66 @@ export function LanguagePrompt() {
     <AnimatePresence>
       {showLangPrompt && !suppressed && (
         <motion.div
-          initial={{ y: 80, opacity: 0, scale: 0.96 }}
-          animate={{ y: 0, opacity: 1, scale: 1 }}
-          exit={{ y: 80, opacity: 0, scale: 0.96 }}
-          transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-          style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
-          className="no-print fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[460px] z-[60] rounded-2xl bg-white border-2 border-[#0D9488] shadow-[0_24px_60px_rgba(15,23,42,0.28)] px-4 py-3.5"
+          initial={{ y: 24, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 24, opacity: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+          className="no-print fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-auto sm:min-w-[500px] sm:max-w-[660px] z-[70] rounded-2xl bg-white border-2 border-[#0D9488] shadow-2xl px-3.5 py-2.5"
         >
-          <button
-            type="button"
-            onClick={closeLangPrompt}
-            aria-label="Close language prompt"
-            className="absolute top-2.5 right-2.5 p-1 rounded-full text-ink-400 hover:bg-ink-100 hover:text-ink-800"
-          >
-            <X className="w-4 h-4" />
-          </button>
-
-          <div className="flex items-start gap-3 pr-6">
-            <span className="w-9 h-9 rounded-full bg-[#DCF7F1] text-[#0D9488] flex items-center justify-center shrink-0 mt-0.5">
-              <Globe className="w-5 h-5" />
-            </span>
-            <div className="space-y-2.5 flex-1">
-              <div className="leading-tight">
-                <div className="font-display text-sm font-extrabold text-[#0F172A]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+            <div className="flex items-center justify-between sm:justify-start gap-2.5 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-full bg-[#DCF7F1] text-[#0D9488] flex items-center justify-center shrink-0">
+                  <Globe className="w-4 h-4" />
+                </span>
+                <span className="font-display text-xs sm:text-[13px] font-extrabold text-[#0F172A] truncate">
                   Choose your language • अपनी भाषा चुनें
-                </div>
-                <div className="text-[11px] text-[#475569] mt-0.5">
-                  Switch anytime from the header EN | हिं toggle
-                </div>
+                </span>
               </div>
+              <button
+                type="button"
+                onClick={closeLangPrompt}
+                aria-label="Close language prompt"
+                className="sm:hidden p-1 rounded-full text-ink-400 hover:bg-ink-100 hover:text-ink-800 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0D9488]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
-              <div className="grid grid-cols-2 gap-2">
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.96 }}
-                  onClick={() => setLang('en')}
-                  className={`py-2 px-3 rounded-xl text-xs font-extrabold border transition-colors ${
-                    lang === 'en'
-                      ? 'bg-[#0D9488] border-[#0D9488] text-white shadow-sm'
-                      : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#0F172A] hover:border-[#0D9488]'
-                  }`}
-                >
-                  English
-                </motion.button>
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.96 }}
-                  onClick={() => setLang('hi')}
-                  className={`py-2 px-3 rounded-xl text-xs font-extrabold border transition-colors ${
-                    lang === 'hi'
-                      ? 'bg-[#0D9488] border-[#0D9488] text-white shadow-sm'
-                      : 'bg-[#EFF6FF] border-[#BFDBFE] text-[#1D4ED8] hover:border-[#2563EB]'
-                  }`}
-                >
-                  हिंदी (Hindi)
-                </motion.button>
-              </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.96 }}
+                onClick={() => setLang('en')}
+                className={`flex-1 sm:flex-none py-1.5 px-3.5 rounded-full text-xs font-extrabold border transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0D9488] ${
+                  lang === 'en'
+                    ? 'bg-[#0D9488] border-[#0D9488] text-white shadow-sm'
+                    : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#0F172A] hover:border-[#0D9488]'
+                }`}
+              >
+                English
+              </motion.button>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.96 }}
+                onClick={() => setLang('hi')}
+                className={`flex-1 sm:flex-none py-1.5 px-3.5 rounded-full text-xs font-extrabold border transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0D9488] ${
+                  lang === 'hi'
+                    ? 'bg-[#0D9488] border-[#0D9488] text-white shadow-sm'
+                    : 'bg-[#EFF6FF] border-[#BFDBFE] text-[#1D4ED8] hover:border-[#2563EB]'
+                }`}
+              >
+                हिंदी
+              </motion.button>
+              <button
+                type="button"
+                onClick={closeLangPrompt}
+                aria-label="Close language prompt"
+                className="hidden sm:inline-flex p-1 rounded-full text-ink-400 hover:bg-ink-100 hover:text-ink-800 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0D9488]"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </motion.div>

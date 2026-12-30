@@ -66,7 +66,7 @@ export const CATEGORY_LABELS = {
 export const translations = {
   en: {
     topBar: 'UP FSDA Registered Pharmacy | Ref: FSDA/OC/2026-27/3208 | Form 20 & 21 | Lucknow, UP',
-    searchPlaceholder: 'Search medicines, salt, or manufacturer…',
+    searchPlaceholder: 'Search brand or salt…',
     visitList: 'Visit List',
     accountAdmin: 'Account / Admin',
     adminDashboard: 'Admin Dashboard',
@@ -214,7 +214,7 @@ export const translations = {
   },
   hi: {
     topBar: 'यूपी एफएसडीए पंजीकृत फ़ार्मेसी | संदर्भ: FSDA/OC/2026-27/3208 | फ़ॉर्म 20 व 21 | लखनऊ, यूपी',
-    searchPlaceholder: 'दवा, साल्ट या कंपनी खोजें…',
+    searchPlaceholder: 'ब्रांड या साल्ट खोजें…',
     visitList: 'विज़िट सूची',
     accountAdmin: 'खाता / एडमिन',
     adminDashboard: 'एडमिन डैशबोर्ड',

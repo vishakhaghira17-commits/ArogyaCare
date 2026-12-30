@@ -11,6 +11,8 @@ import {
   RefreshCw,
   Store,
   Building2,
+  Copy,
+  Check,
 } from 'lucide-react'
 import { daysSince, formatDisplayDate } from '../data/medicines'
 import { RollingNumber, ElasticTabGroup, useIsDesktopPointer } from './MotionPrimitives'
@@ -50,11 +52,20 @@ function FloatingBox({ children, className = '', yFrames, xFrames, duration, del
 
 export function ComplianceBento({ store, counts, mode, setMode, onOpenQrQuick }) {
   const { t } = useLanguage()
+  const [phoneCopied, setPhoneCopied] = useState(false)
   const ageDays = daysSince(store.lastUpdatedAt)
   const isFresh = ageDays <= 7
   const inStockPct = counts.total ? Math.round((counts.inStock / counts.total) * 100) : 0
   const lowPct = counts.total ? Math.round((counts.lowStock / counts.total) * 100) : 0
   const outPct = counts.total ? Math.max(0, 100 - inStockPct - lowPct) : 0
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(store.phone)
+    } catch { /* ignore */ }
+    setPhoneCopied(true)
+    window.setTimeout(() => setPhoneCopied(false), 1800)
+  }
 
   return (
     <section
@@ -162,21 +173,32 @@ export function ComplianceBento({ store, counts, mode, setMode, onOpenQrQuick })
                 </div>
               </div>
 
-              {/* FULL WRAPPED ADDRESS — zero '...' clipping */}
-              <div className="pt-2.5 border-t border-ink-100 flex flex-wrap items-start justify-between gap-2 text-[11.5px]">
-                <div className="flex items-start gap-1.5 text-[#334155] whitespace-normal break-words flex-1 min-w-[200px]">
+              {/* Stacked Address + Phone rows — zero orphaned pincode or cramped side-by-side layout */}
+              <div className="pt-2.5 border-t border-ink-100 flex flex-col gap-1.5 text-[11.5px]">
+                <div className="flex items-start gap-1.5 text-[#334155] whitespace-normal break-words">
                   <MapPin className="w-3.5 h-3.5 text-[#0D9488] shrink-0 mt-0.5" />
                   <span>
-                    {store.addressLine1}, {store.addressLine2}, {store.city}, {store.state} – {store.pincode}
+                    {store.addressLine1}, {store.addressLine2}, {store.city}, {store.state}&nbsp;–&nbsp;{store.pincode}
                   </span>
                 </div>
-                <a
-                  href={`tel:${store.phone.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-1 font-mono font-bold text-[#066A63] hover:underline shrink-0 tnum"
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>{store.phone}</span>
-                </a>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={`tel:${store.phone.replace(/\s+/g, '')}`}
+                    className="inline-flex items-center gap-1.5 font-mono font-bold text-[#066A63] hover:underline tnum"
+                  >
+                    <Phone className="w-3.5 h-3.5 shrink-0" />
+                    <span>{store.phone}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyPhone}
+                    aria-label="Copy pharmacy phone number"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#0D9488] text-[10px] font-semibold text-[#475569] hover:text-[#066A63] transition-colors cursor-pointer"
+                  >
+                    {phoneCopied ? <Check className="w-3 h-3 text-[#16A34A]" /> : <Copy className="w-3 h-3" />}
+                    <span>{phoneCopied ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
               </div>
             </div>
           </FloatingBox>
