@@ -63,7 +63,7 @@ export function LanguagePrompt() {
           exit={{ y: 80, opacity: 0, scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 360, damping: 28 }}
           style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
-          className="no-print fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[460px] z-[60] rounded-2xl bg-white/98 backdrop-blur-md ring-2 ring-[#0D9488] shadow-popover px-4 py-3.5"
+          className="no-print fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[460px] z-[60] rounded-2xl bg-white border-2 border-[#0D9488] shadow-[0_24px_60px_rgba(15,23,42,0.28)] px-4 py-3.5"
         >
           <button
             type="button"
