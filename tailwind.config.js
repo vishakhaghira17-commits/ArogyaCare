@@ -1,0 +1,111 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', '"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Inter"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
+      colors: {
+        brand: {
+          50: '#CCFBF1',
+          100: '#99F6E4',
+          200: '#5EEAD4',
+          300: '#2DD4BF',
+          400: '#14B8A6',
+          500: '#0D9488',
+          600: '#0A5C61',
+          700: '#084E52',
+          800: '#074F4B',
+          900: '#053B38',
+        },
+        coral: {
+          50: '#FFF7ED',
+          100: '#FFEDD5',
+          500: '#F97316',
+          600: '#EA580C',
+          700: '#C2410C',
+        },
+        berry: {
+          50: '#FDF2F8',
+          100: '#FCE7F3',
+          600: '#DB2777',
+          700: '#BE185D',
+        },
+        cobalt: {
+          50: '#EFF6FF',
+          100: '#DBEAFE',
+          200: '#BFDBFE',
+          600: '#2563EB',
+          700: '#1D4ED8',
+          800: '#1E40AF',
+        },
+        plum: {
+          50: '#F5F3FF',
+          100: '#EDE9FE',
+          600: '#7C3AED',
+          700: '#6D28D9',
+        },
+        mint: '#E6F4F3',
+        slatebg: '#F5F8F8',
+        hospital: {
+          50: '#EFF6FF',
+          100: '#DBEAFE',
+          600: '#2563EB',
+          700: '#1D4ED8',
+          800: '#1E40AF',
+        },
+        status: {
+          green: '#16A34A',
+          greenBg: '#DCFCE7',
+          amber: '#D97706',
+          amberBg: '#FEF3C7',
+          red: '#DC2626',
+          redBg: '#FEE2E2',
+        },
+        ink: {
+          950: '#070E17',
+          900: '#0F172A',
+          800: '#1E293B',
+          700: '#334155',
+          600: '#475569',
+          500: '#64748B',
+          400: '#94A3B8',
+          300: '#CBD5E1',
+          200: '#E5E7EB',
+          100: '#F1F5F9',
+          50: '#F5F8F8',
+        },
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.06)',
+        cardHover: '0 4px 12px rgba(15, 23, 42, 0.08), 0 20px 38px -12px rgba(10, 92, 97, 0.18)',
+        header: '0 4px 24px -8px rgba(15, 23, 42, 0.10)',
+        popover: '0 14px 40px -8px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.05)',
+        glowCoral: '0 0 28px rgba(249, 115, 22, 0.42)',
+      },
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
+        badgeSweep: {
+          '0%': { transform: 'translateX(-120%) skewX(-20deg)' },
+          '100%': { transform: 'translateX(220%) skewX(-20deg)' },
+        },
+      },
+      animation: {
+        marquee: 'marquee 34s linear infinite',
+        shimmer: 'shimmer 1.4s ease-in-out infinite',
+        badgeSweep: 'badgeSweep 3.4s ease-in-out infinite',
+      },
+    },
+  },
+  plugins: [],
+}

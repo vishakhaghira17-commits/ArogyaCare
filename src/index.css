@@ -1,0 +1,346 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #EEF2F6;
+    color: #0F172A;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #eef2f6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c2cdd8;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #98a9ba;
+  }
+}
+
+/* Global ultra-faint micro-grain overlay */
+.micro-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Minimal WhatsApp-style pharmacy doodle wallpaper (delicate single-stroke teal/slate line icons) */
+.bg-wa-pharmacy {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%230A5C61' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.06'%3E%3Cg transform='translate(18 18) rotate(-25)'%3E%3Crect x='0' y='0' width='22' height='10' rx='5'/%3E%3Cline x1='11' y1='0' x2='11' y2='10'/%3E%3C/g%3E%3Cg transform='translate(82 14)'%3E%3Cpath d='M8 0v16M0 8h16'/%3E%3C/g%3E%3Cg transform='translate(136 22) rotate(18)'%3E%3Crect x='2' y='6' width='16' height='18' rx='3'/%3E%3Cpath d='M6 6V3h8v3M2 13h16'/%3E%3C/g%3E%3Cg transform='translate(44 68)'%3E%3Cpath d='M0 10h6l3-8 4 16 3-8h6'/%3E%3C/g%3E%3Cg transform='translate(116 74) rotate(-14)'%3E%3Ccircle cx='10' cy='10' r='9'/%3E%3Cline x1='3' y1='10' x2='17' y2='10'/%3E%3C/g%3E%3Cg transform='translate(16 124) rotate(12)'%3E%3Cpath d='M8 0C3 7 0 11 0 15a8 8 0 0 0 16 0c0-4-3-8-8-15z'/%3E%3C/g%3E%3Cg transform='translate(78 118) rotate(-18)'%3E%3Cpath d='M4 2h6v14a4 4 0 1 1-6 0V2z'/%3E%3Cline x1='5' y1='8' x2='9' y2='8'/%3E%3C/g%3E%3Cg transform='translate(138 128) rotate(22)'%3E%3Cpath d='M10 18s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 17 8c0 5.5-7 10-7 10z'/%3E%3C/g%3E%3Cg transform='translate(54 156)'%3E%3Cpath d='M0 8c6-8 14-8 20 0-6 6-14 6-20 0z'/%3E%3Cline x1='10' y1='8' x2='10' y2='15'/%3E%3C/g%3E%3Ccircle cx='160' cy='80' r='1.5'/%3E%3Ccircle cx='16' cy='86' r='1.5'/%3E%3Ccircle cx='102' cy='54' r='1.2'/%3E%3Ccircle cx='120' cy='156' r='1.2'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.bg-wa-pharmacy-warm {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%23C2410C' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.055'%3E%3Cg transform='translate(20 20) rotate(-20)'%3E%3Crect x='0' y='0' width='22' height='10' rx='5'/%3E%3Cline x1='11' y1='0' x2='11' y2='10'/%3E%3C/g%3E%3Cg transform='translate(88 18)'%3E%3Cpath d='M8 0v16M0 8h16'/%3E%3C/g%3E%3Cg transform='translate(138 26) rotate(14)'%3E%3Cpath d='M0 10h6l3-8 4 16 3-8h6'/%3E%3C/g%3E%3Cg transform='translate(46 82) rotate(12)'%3E%3Ccircle cx='10' cy='10' r='9'/%3E%3Cline x1='3' y1='10' x2='17' y2='10'/%3E%3C/g%3E%3Cg transform='translate(118 82) rotate(-12)'%3E%3Cpath d='M8 0C3 7 0 11 0 15a8 8 0 0 0 16 0c0-4-3-8-8-15z'/%3E%3C/g%3E%3Cg transform='translate(20 132) rotate(-14)'%3E%3Cpath d='M0 8c6-8 14-8 20 0-6 6-14 6-20 0z'/%3E%3C/g%3E%3Cg transform='translate(94 134) rotate(20)'%3E%3Cpath d='M10 18s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 17 8c0 5.5-7 10-7 10z'/%3E%3C/g%3E%3Ccircle cx='160' cy='140' r='1.4'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.bg-wa-pharmacy-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%23FFFFFF' stroke-width='1.05' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.045'%3E%3Cg transform='translate(20 20) rotate(-22)'%3E%3Crect x='0' y='0' width='22' height='10' rx='5'/%3E%3Cline x1='11' y1='0' x2='11' y2='10'/%3E%3C/g%3E%3Cg transform='translate(86 18)'%3E%3Cpath d='M7 0v14M0 7h14'/%3E%3C/g%3E%3Cg transform='translate(136 28)'%3E%3Cpath d='M0 9h5l3-7 4 14 3-7h5'/%3E%3C/g%3E%3Cg transform='translate(52 96)'%3E%3Ccircle cx='9' cy='9' r='8'/%3E%3Cline x1='3' y1='9' x2='15' y2='9'/%3E%3C/g%3E%3Cg transform='translate(126 108)'%3E%3Cpath d='M7 0C2 6 0 10 0 13a7 7 0 0 0 14 0c0-3-2-7-7-13z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Exact distinct band surfaces */
+.hero-navy-teal {
+  background:
+    radial-gradient(ellipse 52% 68% at 86% 24%, rgba(249, 115, 22, 0.22) 0%, transparent 56%),
+    radial-gradient(ellipse 54% 64% at 14% 85%, rgba(13, 148, 136, 0.28) 0%, transparent 62%),
+    linear-gradient(128deg, #0B2535 0%, #0C3A47 52%, #0E4D52 100%);
+}
+
+.hero-mesh-teal {
+  background:
+    radial-gradient(ellipse 52% 68% at 88% 18%, rgba(249, 115, 22, 0.22) 0%, transparent 56%),
+    radial-gradient(ellipse 54% 64% at 14% 85%, rgba(13, 148, 136, 0.26) 0%, transparent 62%),
+    linear-gradient(128deg, #0B2535 0%, #0A464D 54%, #0E4D52 100%);
+}
+
+.hero-mesh-slate {
+  background:
+    radial-gradient(ellipse 54% 66% at 84% 26%, rgba(219, 39, 119, 0.22) 0%, transparent 58%),
+    radial-gradient(ellipse 52% 62% at 12% 82%, rgba(37, 99, 235, 0.28) 0%, transparent 64%),
+    linear-gradient(128deg, #0B1932 0%, #1E40AF 58%, #0369A1 100%);
+}
+
+.hero-mesh-emerald {
+  background:
+    radial-gradient(ellipse 56% 68% at 86% 24%, rgba(109, 40, 217, 0.26) 0%, transparent 58%),
+    radial-gradient(ellipse 46% 58% at 16% 80%, rgba(13, 148, 136, 0.24) 0%, transparent 62%),
+    linear-gradient(128deg, #161030 0%, #0E4D52 56%, #3B2F63 100%);
+}
+
+.band-ocean-stripes {
+  background:
+    repeating-linear-gradient(
+      -35deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 14px,
+      transparent 14px,
+      transparent 34px
+    ),
+    linear-gradient(122deg, #0369A1 0%, #1D4ED8 55%, #1E40AF 100%);
+}
+
+.band-forest-sage {
+  background:
+    radial-gradient(ellipse 50% 70% at 92% 18%, rgba(255, 255, 255, 0.09) 0%, transparent 60%),
+    linear-gradient(128deg, #2D6350 0%, #245746 56%, #1F4D3F 100%);
+}
+
+.band-plum-indigo {
+  background:
+    radial-gradient(ellipse 50% 70% at 88% 20%, rgba(219, 39, 119, 0.20) 0%, transparent 58%),
+    linear-gradient(128deg, #3B2F63 0%, #332758 55%, #2B214D 100%);
+}
+
+.band-lavender-dots {
+  background-color: #F7F2FA;
+  background-image: radial-gradient(rgba(10, 92, 97, 0.10) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.band-midnight {
+  background:
+    radial-gradient(ellipse 45% 65% at 85% 20%, rgba(249, 115, 22, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 65% at 12% 85%, rgba(13, 148, 136, 0.18) 0%, transparent 58%),
+    #0F172A;
+}
+
+.hero-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.band-butter-sun {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(251, 191, 36, 0.20) 0%, transparent 65%),
+    #FEF8E7;
+}
+
+/* Skeleton shimmer */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #e8edf2 25%, #f5f8fa 50%, #e8edf2 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* Verified badge light sweep */
+.verified-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.verified-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  animation: badgeSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Continuous GPU-only tickers — keep moving even on hover */
+@keyframes marquee-left {
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0%, 0, 0); }
+}
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left 58s linear infinite;
+}
+.animate-marquee-left-fast {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left 52s linear infinite;
+}
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-right 64s linear infinite;
+}
+
+/* Liquid wave & drifting bubbles for PTR / PTC / MRP Bill Decoder */
+@keyframes liquid-wave-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes liquid-bubble-float {
+  0% { transform: translate3d(0, 8px, 0) scale(0.7); opacity: 0; }
+  35% { opacity: 0.55; }
+  100% { transform: translate3d(14px, -8px, 0) scale(1.1); opacity: 0; }
+}
+.liquid-wave-strip {
+  animation: liquid-wave-drift 2.6s linear infinite;
+  will-change: transform;
+}
+.liquid-bubble {
+  animation: liquid-bubble-float 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Concentric plate orbit rings (keeps spinning smoothly, never pauses on hover) */
+@keyframes orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.plate-orbit-cw {
+  animation: orbit-cw 54s linear infinite;
+  will-change: transform;
+}
+.plate-orbit-ccw {
+  animation: orbit-ccw 72s linear infinite;
+  will-change: transform;
+}
+.plate-dish-cw {
+  animation: orbit-ccw 54s linear infinite;
+  will-change: transform;
+}
+.plate-dish-ccw {
+  animation: orbit-cw 72s linear infinite;
+  will-change: transform;
+}
+.plate-orbit-outer {
+  animation: orbit-cw 88s linear infinite;
+  will-change: transform;
+}
+.plate-dish-outer {
+  animation: orbit-ccw 88s linear infinite;
+  will-change: transform;
+}
+
+/* 3D Two-Sided Flipping MedicineCard Helpers (Safari/iOS bleed-through proof) */
+.flip-perspective {
+  perspective: 1200px;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(1px);
+  -webkit-transform: translateZ(1px);
+}
+.flip-face-back {
+  transform: rotateY(180deg) translateZ(1px);
+  -webkit-transform: rotateY(180deg) translateZ(1px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .flip-hover-host:hover .flip-inner,
+  .flip-hover-host:focus-within .flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Floating glass sheen sweep for Compliance Boxes */
+@keyframes compliance-sheen {
+  0%, 72% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  80% { opacity: 0.65; }
+  100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+}
+.compliance-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: compliance-sheen 7.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  @page {
+    margin: 0.4in;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-poster {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: 2px solid #0A5C61 !important;
+    margin: 0 auto !important;
+    padding: 24px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .print-poster-a5 {
+    max-width: 148mm !important;
+    min-height: 200mm !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-inner,
+  .verified-sweep::after,
+  .skeleton-shimmer {
+    animation: none !important;
+  }
+}
