@@ -108,15 +108,23 @@ This is a **100% client-side** React + Vite + Tailwind CSS application using bro
 
 ## Screenshots
 
-Store captured screenshots inside `docs/screenshots/`:
+### Desktop Homepage & Compliance Verification Strip
+![Desktop Homepage](docs/screenshots/desktop-hero.png)
 
-- `docs/screenshots/desktop-hero.png` — Public homepage, compliance verification strip & hero stock checker
-- `docs/screenshots/validation-preview.png` — CSV Data Quality Checker preview (`4,975 Ready` vs. `25 Issues Found`)
-- `docs/screenshots/offline-analytics.png` — Offline Shop Analytics KPIs, filters & Recharts visualizations
-- `docs/screenshots/audit-table.png` — Paginated public `Audit Table` view
-- `docs/screenshots/mobile-qr.png` — Mobile layout & Counter QR poster preview
+### CSV Validation Preview (`4,975 Ready` vs. `25 Issues Found`)
+![CSV Validation Preview](docs/screenshots/validation-preview.png)
 
-*(Place the PNG files in `docs/screenshots/` to render previews directly in GitHub.)*
+### Offline Shop Analytics — KPIs, Alerts & Filters
+![Offline Shop Analytics KPIs](docs/screenshots/offline-analytics1.png)
+
+### Offline Shop Analytics — Recharts Visualizations
+![Offline Shop Analytics Charts](docs/screenshots/offline-analytics2.png)
+
+### Paginated Public `Audit Table`
+![Audit Table](docs/screenshots/audit-table.png)
+
+### Mobile Counter QR Modal
+<img src="docs/screenshots/mobile-qr.png" alt="Mobile Counter QR Modal" width="320" />
 
 ---
 
