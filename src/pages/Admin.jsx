@@ -199,21 +199,12 @@ export function Admin({
 
   const handleStress5000 = () => {
     setFileError('')
+    setLoadedBanner('')
     const generated = generate5000RealisticRows(5000)
-    const result = validateMappedRows(generated.rows, generated.mapping)
-    if (result.cleanRows.length > 0) {
-      onCommitImport?.(result.cleanRows, {
-        fileName: generated.fileName,
-        erp: 'Marg ERP 9+',
-        badSkipped: result.issues.length,
-        updatedBy: `${store.pharmacist.name} (${store.pharmacist.uppcId})`,
-      })
-      setStaged(null)
-      setImportState('idle')
-      const msg = `Loaded ${result.cleanRows.length.toLocaleString('en-IN')} demo rows — active across Analytics, Catalog & Homepage`
-      setLoadedBanner(msg)
-      onNotify?.(msg)
-    }
+    // Route straight through the exact same sanitization + Data Quality Checker preview screen!
+    setStaged(generated)
+    setImportState('idle')
+    onNotify?.('Prepared 5,000 rows: 4,975 clean ready & 25 flagged errors caught — review below to import.')
   }
 
   const validation = useMemo(() => {
@@ -235,9 +226,9 @@ export function Admin({
       })
       setImportProgress(100)
       setImportState('success')
-      onNotify?.(
-        `Imported ${validation.cleanRows.length} clean SKUs (${validation.issues.length} invalid rows skipped).`
-      )
+      const msg = `Imported ${validation.cleanRows.length.toLocaleString('en-IN')} clean SKUs (${validation.issues.length} flagged row${validation.issues.length === 1 ? '' : 's'} skipped) — active across Analytics, Catalog & Homepage`
+      setLoadedBanner(msg)
+      onNotify?.(msg)
       window.setTimeout(() => {
         setImportState('idle')
         setImportProgress(0)
@@ -648,10 +639,10 @@ export function Admin({
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-slate-400 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold transition-colors cursor-pointer"
                     >
                       <Zap className="w-3.5 h-3.5 text-slate-700" />
-                      <span>Load 5,000 Demo Rows</span>
+                      <span>Load 5,000 Demo Rows (25 Errors)</span>
                     </button>
                     <p className="text-[11px] text-slate-500 leading-snug">
-                      No file needed — generates 5,000 rows right in your browser to test speed &amp; pagination.
+                      No file needed · shows 4,975 clean + 25 flagged errors
                     </p>
                   </div>
                 </div>
@@ -670,10 +661,10 @@ export function Admin({
                     </div>
                     <div className="flex items-center gap-2 text-xs font-mono font-bold">
                       <span className="px-2.5 py-1 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] text-[#15803D]">
-                        {validation.cleanRows.length} Ready
+                        {validation.cleanRows.length.toLocaleString('en-IN')} Ready
                       </span>
                       <span className="px-2.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B]">
-                        {validation.issues.length} Issues Found
+                        {validation.issues.length.toLocaleString('en-IN')} Issues Found
                       </span>
                     </div>
                   </div>
@@ -759,7 +750,7 @@ export function Admin({
                       <ProgressButton
                         state={importState}
                         progress={importProgress}
-                        idleLabel={`Import ${validation.cleanRows.length} Clean Rows`}
+                        idleLabel={`Import ${validation.cleanRows.length.toLocaleString('en-IN')} Clean Rows`}
                         loadingLabel="Checking & Importing…"
                         successLabel="Imported Cleanly!"
                         icon={CheckCircle2}

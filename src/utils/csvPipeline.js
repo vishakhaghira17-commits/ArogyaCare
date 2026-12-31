@@ -286,8 +286,11 @@ const REAL_TEMPLATES = [
 const VARIANT_SUFFIXES = ['DS', 'SR', 'XR', 'Forte', 'Plus', 'MD', 'DT', 'OD', 'PR', 'EZ']
 
 /**
- * Generates 5,000 realistic Indian pharmacy rows (NO generic "MedStock Brand 1" names!)
- * in Marg ERP CSV structure and returns { headers, rows, mapping, fileName }.
+ * Generates 5,000 realistic Indian pharmacy rows:
+ * - 4,975 valid rows (2 with harmless leading "=" formula prefixes cleaned by sanitizeCell)
+ * - 25 deliberate invalid rows (5 PTC > MRP, 5 negative Stock_Qty, 5 blank Batch_No,
+ *   5 duplicate SKU, 5 blank Category/PTR)
+ * File label: demo_marg_erp_5000_rows.csv
  */
 export function generate5000RealisticRows(count = 5000) {
   const headers = [
@@ -326,11 +329,50 @@ export function generate5000RealisticRows(count = 5000) {
       Units_Sold_30d: String(12 + ((i * 11) % 145)),
     }
   }
+
+  // Inject 2 harmless leading formula characters on valid rows (cleaned automatically by sanitizeCell)
+  if (count >= 50) {
+    rows[10].Generic_Salt = `=SUM(1+1) ${rows[10].Generic_Salt}`
+    rows[25].Manufacturer = `=SUM(1+1) ${rows[25].Manufacturer}`
+  }
+
+  // Inject exactly 25 deliberate invalid rows when generating 5,000 rows (5 of each error type)
+  if (count >= 5000) {
+    const start = 4975
+    // 1. 5 rows where PTC > MRP
+    for (let k = 0; k < 5; k++) {
+      const r = rows[start + k]
+      const mrpVal = Number(r.MRP)
+      r.PTC = (mrpVal + 25 + k * 4).toFixed(2)
+    }
+    // 2. 5 rows with negative Stock_Qty
+    const negs = [-4, -12, -3, -8, -1]
+    for (let k = 0; k < 5; k++) {
+      rows[start + 5 + k].Stock_Qty = String(negs[k])
+    }
+    // 3. 5 rows with blank Batch_No
+    for (let k = 0; k < 5; k++) {
+      rows[start + 10 + k].Batch_No = ''
+    }
+    // 4. 5 rows with duplicate SKU (matching valid rows 0..4)
+    for (let k = 0; k < 5; k++) {
+      rows[start + 15 + k].SKU = rows[k].SKU
+      rows[start + 15 + k].Brand_Name = rows[k].Brand_Name
+    }
+    // 5. 5 rows with blank Category (3) or blank PTR (2)
+    for (let k = 0; k < 3; k++) {
+      rows[start + 20 + k].Category = ''
+    }
+    for (let k = 3; k < 5; k++) {
+      rows[start + 20 + k].PTR = ''
+    }
+  }
+
   return {
     headers,
     rows,
     mapping: autoMapHeaders(headers),
-    fileName: `marg_erp_stress_test_${count}_rows.csv`,
+    fileName: `demo_marg_erp_${count}_rows.csv`,
   }
 }
 

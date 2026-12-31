@@ -32,9 +32,12 @@ export function InventoryProvider({ children }) {
   const [auditLog, setAuditLog] = useState(() => {
     const raw = loadJSON(AUDIT_KEY, INITIAL_UPLOAD_AUDIT_LOG)
     if (!Array.isArray(raw)) return INITIAL_UPLOAD_AUDIT_LOG
-    // Drop orphaned 5,000-row stress-test entries when only 22 persisted SKUs reload after refresh
+    // Drop orphaned un-persisted 5,000-row demo entries when only 22 persisted SKUs reload after refresh
     const cleaned = raw.filter(
-      (r) => !(String(r.fileName || '').includes('stress_test_5000') && medicines.length < 1000)
+      (r) => !(
+        (String(r.fileName || '').includes('stress_test_5000') || String(r.fileName || '').includes('demo_marg_erp_5000')) &&
+        medicines.length < 1000
+      )
     )
     return cleaned.length > 0 ? cleaned : INITIAL_UPLOAD_AUDIT_LOG
   })
