@@ -61,7 +61,7 @@ export function HealthCorner({ onReadArticle }) {
           {/* Breadcrumb */}
           <nav className="flex items-center gap-1.5 text-xs text-white/80" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-white font-medium">
-              ← Back to Overview
+              Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-white font-semibold">Health Library</span>

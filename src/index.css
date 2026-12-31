@@ -244,12 +244,17 @@
   will-change: transform;
 }
 
-/* Seamless scalloped shop-awning divider between white navbar and Deep Teal Hero */
-.scalloped-awning {
-  background-color: #0F5C59;
-  background-image: radial-gradient(circle at 50% 0%, #FFFFFF 12px, transparent 12.6px);
-  background-size: 28px 16px;
-  background-repeat: repeat-x;
+/* Original ArogyaCare precision-medical gradient seam + subtle traveling shimmer */
+@keyframes seam-shimmer {
+  0% { transform: translate3d(-120%, 0, 0); }
+  100% { transform: translate3d(240%, 0, 0); }
+}
+.precision-seam-line {
+  background: linear-gradient(90deg, #065F5B, #0D9488, #2DD4BF, #06B6D4, #065F5B);
+}
+.precision-seam-shimmer {
+  animation: seam-shimmer 7s linear infinite;
+  will-change: transform;
 }
 
 /* 3D Two-Sided Flipping MedicineCard Helpers (Safari/iOS bleed-through proof) */

@@ -13,14 +13,16 @@ import { useLanguage } from '../context/LanguageContext'
 import { LanguageToggle } from './LanguageUI'
 
 /**
- * Clean seamless scalloped shop-awning edge connecting the white navbar to the Deep Teal Hero.
+ * Original ArogyaCare precision-medical seam divider (flush 2px gradient + subtle shimmer + ECG cross notch).
  */
-export function ScallopedAwning() {
+export function PrecisionSeamDivider() {
   return (
     <div
       aria-hidden="true"
-      className="scalloped-awning w-full h-3.5 sm:h-4 pointer-events-none"
-    />
+      className="relative w-full h-[2px] precision-seam-line overflow-hidden pointer-events-none"
+    >
+      <div className="precision-seam-shimmer absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/75 to-transparent" />
+    </div>
   )
 }
 
@@ -78,46 +80,41 @@ export function Header({
         </div>
       </div>
 
-      {/* Single Clean White Navbar (#FFFFFF, hairline border-b border-slate-200) */}
-      <div className="relative bg-white/95 backdrop-blur-md border-b border-slate-200">
+      {/* Single Clean White Navbar accented by crisp 3px teal top rail */}
+      <div className="relative bg-white/95 backdrop-blur-md border-t-[3px] border-t-[#0D9488] border-b border-slate-200">
         <div className="max-w-[1360px] mx-auto px-3 sm:px-6 h-[60px] sm:h-[64px] flex items-center justify-between gap-3">
-          {/* Left: Brand Emblem + Subtitle */}
+          {/* Left: Clean Brand Emblem + ArogyaCare Pharmacy */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
             <span className="w-9 h-9 rounded-xl bg-[#0D9488] flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
               <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
                 <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4z" fill="#FFFFFF" />
               </svg>
             </span>
-            <div className="leading-tight">
-              <div className="font-display font-extrabold text-[15px] sm:text-[17px] text-[#0F172A] tracking-tight">
-                {store?.name || 'ArogyaCare Pharmacy'}
-              </div>
-              <div className="text-[10px] sm:text-[10.5px] font-medium text-slate-500 hidden sm:block">
-                {lang === 'hi' ? 'रिटेल एवं हॉस्पिटल फ़ार्मेसी' : 'Retail Pharmacy • Lucknow'}
-              </div>
-            </div>
+            <span className="font-display font-extrabold text-[15px] sm:text-[17px] text-[#0F172A] tracking-tight">
+              {store?.name || 'ArogyaCare Pharmacy'}
+            </span>
           </Link>
 
-          {/* Center: 5 Calm Text Links (underline active state, zero boxed borders) */}
-          <nav className="hidden lg:flex items-center gap-6 text-[13.5px] font-medium" aria-label="Primary navigation">
+          {/* Center: 5 Calm Text Links (rounded deep-teal active pill) */}
+          <nav className="hidden lg:flex items-center gap-2 text-[13.5px] font-medium" aria-label="Primary navigation">
             {navLinks.map((link) => {
               const active = isActive(link)
               return (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`relative py-5 transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0D9488] rounded ${
-                    active ? 'text-[#0F5C59] font-bold' : 'text-slate-600 hover:text-[#0F172A]'
+                  className={`relative px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0D9488] ${
+                    active ? 'text-[#0F5C59] font-bold' : 'text-slate-600 hover:text-[#0F172A] hover:bg-slate-100/70'
                   }`}
                 >
-                  <span>{link.label}</span>
                   {active && (
                     <motion.span
-                      layoutId="main-nav-underline"
+                      layoutId="main-nav-active-pill"
                       transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                      className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#0D9488]"
+                      className="absolute inset-0 rounded-full bg-[#F0FDFA] border border-[#99F6E4]"
                     />
                   )}
+                  <span className="relative z-10">{link.label}</span>
                 </Link>
               )
             })}

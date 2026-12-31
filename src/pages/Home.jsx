@@ -19,7 +19,7 @@ import {
   ReceiptIndianRupee,
 } from 'lucide-react'
 import { ComplianceBento } from '../components/ComplianceBento'
-import { ScallopedAwning } from '../components/Header'
+import { PrecisionSeamDivider } from '../components/Header'
 import { SplitCommandHero } from '../components/SplitCommandHero'
 import { SmartInsightBar } from '../components/SmartInsightBar'
 import {
@@ -110,17 +110,29 @@ export function Home({
         onOpenQrQuick={onOpenQrQuick}
       />
 
-      {/* Seamless scalloped shop-awning divider between white/mint verification strip and Deep Teal Hero */}
-      <ScallopedAwning />
+      {/* Original ArogyaCare precision-medical gradient seam (flush with mint Compliance Strip + subtle ECG notch) */}
+      <div className="relative">
+        <PrecisionSeamDivider />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-8 h-4 rounded-full bg-[#0A2535] border border-[#2DD4BF]/60 flex items-center justify-center shadow-sm"
+        >
+          <svg viewBox="0 0 28 12" className="w-5 h-2.5 text-[#2DD4BF]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M1 6h6l2.5-4 3.5 8 2.5-4H27" />
+          </svg>
+        </div>
+      </div>
 
-      {/* 2. Calm Split Hero Banner (Directional Carousel + Live Quick Stock Checker w/ Skeleton Handoff) */}
-      <SplitCommandHero
-        store={store}
-        medicines={medicines}
-        mode={mode}
-        setMode={setMode}
-        onSelectMedicine={onSelectMedicine}
-      />
+      {/* 2. Calm Split Hero Banner (subtle top inner shadow blending flush from gradient seam) */}
+      <div className="shadow-[inset_0_12px_24px_-12px_rgba(0,0,0,0.45)]">
+        <SplitCommandHero
+          store={store}
+          medicines={medicines}
+          mode={mode}
+          setMode={setMode}
+          onSelectMedicine={onSelectMedicine}
+        />
+      </div>
 
       {/* 3. Unified Search, Freshness & Inline 4-Button Action Row (STRICTLY NORMAL FLOW — zero overlap!) */}
       <section className="relative isolate overflow-x-clip bg-[#F8FAFC] border-b border-slate-200 py-8 md:py-10">
@@ -352,50 +364,47 @@ export function Home({
       {/* Interactive PTR vs. PTC vs. MRP Bill Decoder (Delayed two-stage liquid wave fill!) */}
       <BillDecoderBand medicines={medicines} />
 
-      {/* 9. 3-Step Walk-In Guide + StoreSpotlight (Skeleton Handoff + Full-width Map) */}
+      {/* 9. Numbered Timeline Walk-In Guide (01 / 02 / 03 teal JetBrains Mono squares + dashed line) */}
       <section className="bg-[#F8FAFC] pt-12 pb-2 border-t border-slate-200">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[
-            {
-              step: '01',
-              icon: ShieldCheck,
-              title: lang === 'hi' ? 'साप्ताहिक स्टॉक व साल्ट देखें' : 'Check Weekly Verified Stock & Salt Prices',
-              sub: lang === 'hi' ? 'आने से पहले MRP/PTC और उपलब्धता जांचें।' : 'Inspect live ERP availability and generic salt rates before visiting.',
-            },
-            {
-              step: '02',
-              icon: FileCheck2,
-              title: lang === 'hi' ? 'वैध प्रिस्क्रिप्शन साथ लाएँ' : 'Bring Valid Prescription for Sch H / H1',
-              sub: lang === 'hi' ? 'शेड्यूल H/H1 दवाओं हेतु मूल पर्ची अनिवार्य है।' : 'Prescription medicines are dispensed strictly in person against valid Rx.',
-            },
-            {
-              step: '03',
-              icon: ReceiptIndianRupee,
-              title: lang === 'hi' ? 'काउंटर पर बैच, एक्सपायरी व GST बिल' : 'Verify Batch, Expiry & GST Bill at Counter',
-              sub: lang === 'hi' ? 'हज़रतगंज डेस्क पर पारदर्शी प्रिंटेड बिल प्राप्त करें।' : 'Receive printed batch/expiry GST billing directly at Hazratganj Desk 1.',
-            },
-          ].map((s) => {
-            const Icon = s.icon
-            return (
+        <div className="relative max-w-[1360px] mx-auto px-4 sm:px-6">
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute top-10 left-[12%] right-[12%] border-t-2 border-dashed border-[#0D9488]/30 pointer-events-none"
+          />
+          <div className="relative grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                step: '01',
+                title: lang === 'hi' ? 'साप्ताहिक स्टॉक व साल्ट देखें' : 'Check Weekly Verified Stock & Salt Prices',
+                sub: lang === 'hi' ? 'आने से पहले MRP/PTC और उपलब्धता जांचें।' : 'Inspect live ERP availability and generic salt rates before visiting.',
+              },
+              {
+                step: '02',
+                title: lang === 'hi' ? 'वैध प्रिस्क्रिप्शन साथ लाएँ' : 'Bring Valid Prescription for Sch H / H1',
+                sub: lang === 'hi' ? 'शेड्यूल H/H1 दवाओं हेतु मूल पर्ची अनिवार्य है।' : 'Prescription medicines are dispensed strictly in person against valid Rx.',
+              },
+              {
+                step: '03',
+                title: lang === 'hi' ? 'काउंटर पर बैच, एक्सपायरी व GST बिल' : 'Verify Batch, Expiry & GST Bill at Counter',
+                sub: lang === 'hi' ? 'हज़रतगंज डेस्क पर पारदर्शी प्रिंटेड बिल प्राप्त करें।' : 'Receive printed batch/expiry GST billing directly at Hazratganj Desk 1.',
+              },
+            ].map((s) => (
               <div
                 key={s.step}
-                className="rounded-2xl bg-white border border-slate-200 p-5 flex items-start gap-3.5 shadow-sm"
+                className="rounded-2xl bg-white border border-slate-200 p-5 flex flex-col gap-3 shadow-sm hover:border-[#0D9488]/60 transition-colors"
               >
-                <span className="w-10 h-10 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] text-[#0F5C59] flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5" />
-                </span>
-                <div>
-                  <div className="font-mono text-[10px] font-bold text-[#0D9488] uppercase">
-                    Step {s.step}
-                  </div>
-                  <h3 className="font-display text-sm font-extrabold text-[#0F172A] mt-0.5">
+                <div className="flex items-center gap-3">
+                  <span className="w-10 h-10 rounded-xl bg-[#0F5C59] text-[#CCFBF1] font-mono text-sm font-bold flex items-center justify-center shadow-sm shrink-0">
+                    {s.step}
+                  </span>
+                  <h3 className="font-display text-sm font-extrabold text-[#0F172A] leading-snug">
                     {s.title}
                   </h3>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">{s.sub}</p>
                 </div>
+                <p className="text-xs text-slate-600 leading-relaxed">{s.sub}</p>
               </div>
-            )
-          })}
+            ))}
+          </div>
         </div>
       </section>
 
