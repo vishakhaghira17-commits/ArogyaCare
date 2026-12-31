@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
 import {
   ShieldCheck,
   Award,
@@ -15,40 +14,9 @@ import {
   Check,
 } from 'lucide-react'
 import { daysSince, formatDisplayDate } from '../data/medicines'
-import { RollingNumber, ElasticTabGroup, useIsDesktopPointer } from './MotionPrimitives'
+import { RollingNumber, ElasticTabGroup } from './MotionPrimitives'
 import { DoodleWallpaper } from './DoodleWallpaper'
 import { useLanguage } from '../context/LanguageContext'
-
-function FloatingBox({ children, className = '', yFrames, xFrames, duration, delay = 0 }) {
-  const reduce = useReducedMotion()
-  const isDesktop = useIsDesktopPointer()
-  const [paused, setPaused] = useState(false)
-
-  const animate =
-    reduce || paused
-      ? { y: 0, x: 0 }
-      : isDesktop
-        ? { y: yFrames, x: xFrames }
-        : { y: yFrames.map((v) => Math.max(-3, Math.min(3, v))), x: 0 }
-
-  return (
-    <motion.div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      animate={animate}
-      transition={
-        reduce || paused
-          ? { duration: 0.25 }
-          : { duration, delay, ease: 'easeInOut', repeat: Infinity }
-      }
-      className={`h-full will-change-transform ${className}`}
-    >
-      {children}
-    </motion.div>
-  )
-}
 
 export function ComplianceBento({ store, counts, mode, setMode, onOpenQrQuick }) {
   const { t } = useLanguage()
@@ -114,16 +82,11 @@ export function ComplianceBento({ store, counts, mode, setMode, onOpenQrQuick })
           </div>
         </div>
 
-        {/* 3 Floating / Drifting Compliance Strip Boxes (out-of-sync gentle motion, pause on hover) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-3.5 items-stretch">
+        {/* 3 Stationary, Flush-Aligned Compliance Cards (top & bottom edges aligned) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch">
           {/* Box 1: Drug Licence Details (ZERO truncation on GST & Lucknow address!) */}
-          <FloatingBox
-            className="lg:col-span-5"
-            yFrames={[0, -6, 0, 3, 0]}
-            xFrames={[0, 2, 0, -2, 0]}
-            duration={5.8}
-          >
-            <div className="relative compliance-sheen overflow-hidden h-full rounded-xl sm:rounded-2xl bg-white border border-[#99F6E4] shadow-card hover:shadow-cardHover transition-shadow p-3 sm:p-4 flex flex-col justify-between gap-2 sm:gap-3">
+          <div className="lg:col-span-5 h-full">
+            <div className="relative compliance-sheen overflow-hidden h-full rounded-2xl bg-white border border-[#99F6E4] shadow-card hover:shadow-cardHover transition-shadow p-4 flex flex-col justify-between gap-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#E6FAF7] text-[#066A63] border border-[#99F6E4] text-[10px] font-bold uppercase tracking-wide">
@@ -201,17 +164,11 @@ export function ComplianceBento({ store, counts, mode, setMode, onOpenQrQuick })
                 </div>
               </div>
             </div>
-          </FloatingBox>
+          </div>
 
           {/* Box 2: Duty Pharmacist Verification Card (always visible above fold on 360px) */}
-          <FloatingBox
-            className="lg:col-span-3"
-            yFrames={[0, 4, 0, -7, 0]}
-            xFrames={[0, -2, 0, 2, 0]}
-            duration={6.4}
-            delay={0.4}
-          >
-            <div className="relative compliance-sheen overflow-hidden h-full rounded-xl sm:rounded-2xl bg-white border border-[#99F6E4] shadow-card hover:shadow-cardHover transition-shadow p-3 sm:p-4 flex flex-col justify-between gap-2 sm:gap-3">
+          <div className="lg:col-span-3 h-full">
+            <div className="relative compliance-sheen overflow-hidden h-full rounded-2xl bg-white border border-[#99F6E4] shadow-card hover:shadow-cardHover transition-shadow p-4 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#066A63]">
                   <Award className="w-3.5 h-3.5 text-[#0D9488]" />
@@ -257,16 +214,10 @@ export function ComplianceBento({ store, counts, mode, setMode, onOpenQrQuick })
                 <span className="font-bold text-[#0F172A]">Thru {store.pharmacist.validUpto}</span>
               </div>
             </div>
-          </FloatingBox>
+          </div>
 
           {/* Box 3: Freshness Timestamp + Counter QR + Live Inventory Snapshot */}
-          <FloatingBox
-            className="md:col-span-2 lg:col-span-4"
-            yFrames={[0, -5, 0, 4, 0]}
-            xFrames={[0, 2, 0, -1.5, 0]}
-            duration={5.2}
-            delay={0.8}
-          >
+          <div className="md:col-span-2 lg:col-span-4 h-full">
             <div className="relative compliance-sheen overflow-hidden h-full rounded-2xl bg-white border border-[#99F6E4] shadow-card hover:shadow-cardHover transition-shadow p-4 flex flex-col justify-between gap-3">
               {/* Top Weekly Timestamp + QR button */}
               <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-ink-100">
@@ -335,7 +286,7 @@ export function ComplianceBento({ store, counts, mode, setMode, onOpenQrQuick })
                 </div>
               </div>
             </div>
-          </FloatingBox>
+          </div>
         </div>
       </div>
     </section>
