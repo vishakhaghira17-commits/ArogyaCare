@@ -284,9 +284,12 @@ export function ComplianceBento({ store, counts, mode, setMode, onOpenQrQuick })
                   <div className="font-mono text-[12.5px] font-bold text-[#0F172A] mt-1.5 tnum">
                     {formatDisplayDate(store.lastUpdatedAt)}
                   </div>
-                  <div className="text-[10.5px] text-[#475569] mt-0.5 flex items-center gap-1">
+                  <div
+                    className="text-[10.5px] text-[#475569] mt-0.5 flex items-center gap-1 min-w-0"
+                    title={store.erpSource}
+                  >
                     <RefreshCw className="w-3 h-3 shrink-0" />
-                    <span className="truncate">{store.erpSource}</span>
+                    <span className="truncate max-w-[210px]">{store.erpSource}</span>
                   </div>
                 </div>
                 <button

@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
@@ -54,10 +54,28 @@ export function Home({
   onToggleSave,
   onSelectMedicine,
   onOpenQrQuick,
+  onInlineActionsVisible,
 }) {
   const { lang } = useLanguage()
   const navigate = useNavigate()
   const shelfRef = useRef(null)
+  const actionsRowRef = useRef(null)
+
+  useEffect(() => {
+    const el = actionsRowRef.current
+    if (!el || !onInlineActionsVisible) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        onInlineActionsVisible(Boolean(entries[0]?.isIntersecting))
+      },
+      { threshold: 0.2 }
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      onInlineActionsVisible(false)
+    }
+  }, [onInlineActionsVisible])
 
   const counts = useMemo(
     () =>
@@ -180,7 +198,7 @@ export function Home({
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+            <div ref={actionsRowRef} className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
               <a
                 href={`tel:${store.phone.replace(/\s+/g, '')}`}
                 className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#0D9488] text-xs font-bold text-[#0F172A] transition-colors"
@@ -341,22 +359,29 @@ export function Home({
             </div>
           </div>
 
-          <div
-            ref={shelfRef}
-            className="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar py-2 snap-x"
-          >
-            {featuredMedicines.map((med, i) => (
-              <div key={med.id} className="w-[172px] sm:w-[258px] shrink-0 snap-start">
-                <MedicineCard
-                  medicine={med}
-                  mode={mode}
-                  saved={counterIds.has(med.id)}
-                  onToggleSave={onToggleSave}
-                  onCheckAvailability={onSelectMedicine}
-                  index={i}
-                />
-              </div>
-            ))}
+          <div className="relative">
+            <div
+              ref={shelfRef}
+              className="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar py-2 pr-8 snap-x"
+            >
+              {featuredMedicines.map((med, i) => (
+                <div key={med.id} className="w-[172px] sm:w-[258px] shrink-0 snap-start">
+                  <MedicineCard
+                    medicine={med}
+                    mode={mode}
+                    saved={counterIds.has(med.id)}
+                    onToggleSave={onToggleSave}
+                    onCheckAvailability={onSelectMedicine}
+                    index={i}
+                  />
+                </div>
+              ))}
+            </div>
+            {/* Subtle right-side fade edge signaling horizontal scroll */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-14 bg-gradient-to-l from-white via-white/80 to-transparent z-10"
+            />
           </div>
         </div>
       </section>

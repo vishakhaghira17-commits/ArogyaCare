@@ -36,7 +36,13 @@ import {
   Save,
   Smartphone,
   Mail,
+  Camera,
+  ImagePlus,
+  ChevronDown,
+  Trash2,
 } from 'lucide-react'
+import { compressImageToDataUrl } from '../context/StoreProfileContext'
+import { useLanguage } from '../context/LanguageContext'
 import {
   STATUS_META,
   CATEGORIES,
@@ -79,6 +85,7 @@ export function Admin({
   onResetDemo,
   onNotify,
 }) {
+  const { t } = useLanguage()
   const [authed, setAuthed] = useState(() => {
     try { return sessionStorage.getItem('arogyacare_admin_auth') === '1' } catch { return false }
   })
@@ -109,7 +116,12 @@ export function Admin({
   const [stockPage, setStockPage] = useState(1)
   const stockPageSize = 15
 
-  // Profile Editor State
+  // Profile Editor State + Photo / Licence Scan Uploads
+  const photoInputRef = useRef(null)
+  const form20InputRef = useRef(null)
+  const form21InputRef = useRef(null)
+  const [photoError, setPhotoError] = useState('')
+  const [scansOpen, setScansOpen] = useState(false)
   const [profileForm, setProfileForm] = useState({
     name: store.name,
     form20Number: store.form20Number,
@@ -120,6 +132,30 @@ export function Admin({
     pharmacistName: store.pharmacist.name,
     uppcId: store.pharmacist.uppcId,
   })
+
+  const handleImageUpload = async (file, target) => {
+    setPhotoError('')
+    if (!file) return
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      setPhotoError('Please choose a PNG, JPG, or WebP image (PDFs and non-image files are not supported here).')
+      return
+    }
+    try {
+      const dataUrl = await compressImageToDataUrl(file, 360, 0.8)
+      if (target === 'pharmacist') {
+        onUpdateStore?.({ pharmacistPhoto: dataUrl })
+        onNotify?.('Pharmacist photo compressed & saved everywhere!')
+      } else if (target === 'form20') {
+        onUpdateStore?.({ form20Scan: dataUrl })
+        onNotify?.('Form 20 scan preview updated!')
+      } else if (target === 'form21') {
+        onUpdateStore?.({ form21Scan: dataUrl })
+        onNotify?.('Form 21 scan preview updated!')
+      }
+    } catch {
+      setPhotoError('Could not process that image. Please try another JPG, PNG, or WebP file.')
+    }
+  }
 
   useEffect(() => {
     setStockPage(1)
@@ -905,14 +941,14 @@ export function Admin({
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs min-w-[760px]">
+              <table className="w-full text-left text-xs min-w-[820px]">
                 <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
                   <tr>
                     <th className="py-2.5 px-3">SKU / Medicine</th>
                     <th className="py-2.5 px-3">PTR (₹)</th>
                     <th className="py-2.5 px-3">PTC (₹)</th>
                     <th className="py-2.5 px-3">Stock Qty</th>
-                    <th className="py-2.5 px-3">In Stock Toggle</th>
+                    <th className="py-2.5 px-3">Stock Status (3-State)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -924,24 +960,37 @@ export function Admin({
                       </td>
                       <td className="py-2.5 px-3">
                         <input
+                          key={`${m.id}-ptr-${m.ptr}`}
                           type="number"
-                          step="0.1"
-                          defaultValue={m.ptr}
-                          onBlur={(e) => onUpdateMedicine?.(m.id, { ptr: Number(e.target.value) || m.ptr })}
-                          className="w-20 px-2 py-1 rounded-lg border border-slate-200 font-mono text-xs"
+                          step="0.01"
+                          defaultValue={Number(m.ptr).toFixed(2)}
+                          onBlur={(e) => {
+                            const val = Number(e.target.value)
+                            if (Number.isFinite(val) && val > 0) {
+                              onUpdateMedicine?.(m.id, { ptr: Number(val.toFixed(2)) })
+                            }
+                          }}
+                          className="w-24 px-2 py-1 rounded-lg border border-slate-200 font-mono text-xs tabular-nums"
                         />
                       </td>
                       <td className="py-2.5 px-3">
                         <input
+                          key={`${m.id}-ptc-${m.ptc}`}
                           type="number"
-                          step="0.1"
-                          defaultValue={m.ptc}
-                          onBlur={(e) => onUpdateMedicine?.(m.id, { ptc: Number(e.target.value) || m.ptc })}
-                          className="w-20 px-2 py-1 rounded-lg border border-slate-200 font-mono text-xs"
+                          step="0.01"
+                          defaultValue={Number(m.ptc).toFixed(2)}
+                          onBlur={(e) => {
+                            const val = Number(e.target.value)
+                            if (Number.isFinite(val) && val > 0) {
+                              onUpdateMedicine?.(m.id, { ptc: Number(val.toFixed(2)) })
+                            }
+                          }}
+                          className="w-24 px-2 py-1 rounded-lg border border-slate-200 font-mono text-xs tabular-nums"
                         />
                       </td>
                       <td className="py-2.5 px-3">
                         <input
+                          key={`${m.id}-qty-${m.qty}`}
                           type="number"
                           defaultValue={m.qty}
                           onBlur={(e) => {
@@ -952,21 +1001,40 @@ export function Admin({
                               status: nextQty === 0 ? 'out_of_stock' : nextQty <= (m.reorderLevel || 20) ? 'low_stock' : 'in_stock',
                             })
                           }}
-                          className="w-20 px-2 py-1 rounded-lg border border-slate-200 font-mono text-xs"
+                          className="w-20 px-2 py-1 rounded-lg border border-slate-200 font-mono text-xs tabular-nums"
                         />
                       </td>
                       <td className="py-2.5 px-3">
-                        <ToggleSquash
-                          checked={m.status === 'in_stock'}
-                          onChange={(checked) =>
-                            onUpdateMedicine?.(m.id, {
-                              status: checked ? 'in_stock' : 'out_of_stock',
-                              qty: checked ? Math.max(25, m.qty || 0) : 0,
-                              stockQty: checked ? Math.max(25, m.qty || 0) : 0,
-                            })
-                          }
-                          label={STATUS_META[m.status]?.short || m.status}
-                        />
+                        <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 gap-0.5">
+                          {[
+                            { id: 'in_stock', label: 'In Stock', active: 'bg-[#16A34A] text-white' },
+                            { id: 'low_stock', label: 'Low Stock', active: 'bg-[#D97706] text-white' },
+                            { id: 'out_of_stock', label: 'Out of Stock', active: 'bg-[#DC2626] text-white' },
+                          ].map((opt) => (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => {
+                                const nextQty =
+                                  opt.id === 'out_of_stock'
+                                    ? 0
+                                    : opt.id === 'low_stock'
+                                      ? Math.min(Math.max(1, m.qty || 10), Math.max(5, (m.reorderLevel || 20) - 2))
+                                      : Math.max(30, m.qty || 0)
+                                onUpdateMedicine?.(m.id, {
+                                  status: opt.id,
+                                  qty: nextQty,
+                                  stockQty: nextQty,
+                                })
+                              }}
+                              className={`px-2 py-1 rounded-md text-[10.5px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                                m.status === opt.id ? opt.active : 'text-slate-600 hover:bg-white'
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -986,68 +1054,180 @@ export function Admin({
           </div>
         )}
 
-        {/* TAB 4: Licence & Pharmacist Photo */}
+        {/* TAB 4: Licence & Pharmacist Photo (with Real Client-Side Compressed Image Upload!) */}
         {activeTab === 'profile' && (
-          <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
-              {[
-                { key: 'name', label: 'Pharmacy Name' },
-                { key: 'phone', label: 'Counter Phone' },
-                { key: 'form20Number', label: 'Form 20 Number' },
-                { key: 'form20ValidUpto', label: 'Form 20 Valid Up To' },
-                { key: 'form21Number', label: 'Form 21 Number' },
-                { key: 'form21ValidUpto', label: 'Form 21 Valid Up To' },
-                { key: 'pharmacistName', label: 'Pharmacist Name' },
-                { key: 'uppcId', label: 'UPPC Registration ID' },
-              ].map((f) => (
-                <label key={f.key} className="space-y-1">
-                  <span className="font-bold text-slate-700">{f.label}</span>
-                  <input
-                    type="text"
-                    value={profileForm[f.key]}
-                    onChange={(e) => setProfileForm((p) => ({ ...p, [f.key]: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-xs focus:outline-none focus:border-[#0D9488]"
+          <div className="space-y-4">
+            <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                {[
+                  { key: 'name', label: 'Pharmacy Name' },
+                  { key: 'phone', label: 'Counter Phone' },
+                  { key: 'form20Number', label: 'Form 20 Number' },
+                  { key: 'form20ValidUpto', label: 'Form 20 Valid Up To' },
+                  { key: 'form21Number', label: 'Form 21 Number' },
+                  { key: 'form21ValidUpto', label: 'Form 21 Valid Up To' },
+                  { key: 'pharmacistName', label: 'Pharmacist Name' },
+                  { key: 'uppcId', label: 'UPPC Registration ID' },
+                ].map((f) => (
+                  <label key={f.key} className="space-y-1">
+                    <span className="font-bold text-slate-700">{f.label}</span>
+                    <input
+                      type="text"
+                      value={profileForm[f.key]}
+                      onChange={(e) => setProfileForm((p) => ({ ...p, [f.key]: e.target.value }))}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-xs focus:outline-none focus:border-[#0D9488]"
+                    />
+                  </label>
+                ))}
+                <div className="sm:col-span-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onUpdateStore?.({
+                        name: profileForm.name,
+                        phone: profileForm.phone,
+                        form20Number: profileForm.form20Number,
+                        form20ValidUpto: profileForm.form20ValidUpto,
+                        form21Number: profileForm.form21Number,
+                        form21ValidUpto: profileForm.form21ValidUpto,
+                        pharmacist: {
+                          ...store.pharmacist,
+                          name: profileForm.pharmacistName,
+                          uppcId: profileForm.uppcId,
+                        },
+                      })
+                      onNotify?.('Saved — updated across Homepage, /location & QR Poster!')
+                    }}
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0F5C59] hover:bg-[#0D9488] text-white font-bold cursor-pointer"
+                  >
+                    <Save className="w-4 h-4" /> Save Changes
+                  </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] p-5 flex flex-col gap-4">
+                <div className="flex items-center gap-4">
+                  <img
+                    src={store.pharmacist.photoUrl}
+                    alt={profileForm.pharmacistName}
+                    className="w-20 h-24 rounded-xl object-cover object-top border-2 border-white shadow-sm bg-white shrink-0"
                   />
-                </label>
-              ))}
-              <div className="sm:col-span-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onUpdateStore?.({
-                      name: profileForm.name,
-                      phone: profileForm.phone,
-                      form20Number: profileForm.form20Number,
-                      form20ValidUpto: profileForm.form20ValidUpto,
-                      form21Number: profileForm.form21Number,
-                      form21ValidUpto: profileForm.form21ValidUpto,
-                      pharmacist: {
-                        ...store.pharmacist,
-                        name: profileForm.pharmacistName,
-                        uppcId: profileForm.uppcId,
-                      },
-                    })
-                    onNotify?.('Licence & pharmacist profile updated!')
+                  <div className="text-xs space-y-1 min-w-0">
+                    <div className="font-bold text-[#0F5C59] uppercase text-[10px]">Live Preview</div>
+                    <div className="font-display text-base font-extrabold text-[#0F172A] truncate">{profileForm.pharmacistName}</div>
+                    <div className="font-mono font-bold text-[#0F5C59]">{profileForm.uppcId}</div>
+                    <div className="font-mono text-[10.5px] text-slate-600 truncate">{profileForm.form20Number}</div>
+                  </div>
+                </div>
+
+                {/* Pharmacist Photo Upload Control (Drag/Drop + Button + Canvas Compression) */}
+                <div
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault()
+                    handleImageUpload(e.dataTransfer.files?.[0], 'pharmacist')
                   }}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0F5C59] hover:bg-[#0D9488] text-white font-bold cursor-pointer"
+                  className="rounded-xl border border-dashed border-[#0D9488]/60 bg-white p-3.5 space-y-2.5"
                 >
-                  <Save className="w-4 h-4" /> Save Changes
-                </button>
+                  <input
+                    ref={photoInputRef}
+                    type="file"
+                    accept="image/png, image/jpeg, image/webp"
+                    onChange={(e) => handleImageUpload(e.target.files?.[0], 'pharmacist')}
+                    className="hidden"
+                  />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => photoInputRef.current?.click()}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F5C59] hover:bg-[#0D9488] text-white text-xs font-bold cursor-pointer"
+                    >
+                      <Camera className="w-3.5 h-3.5" />
+                      <span>{t('uploadPhoto')}</span>
+                    </button>
+                    {store.pharmacistPhoto && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onUpdateStore?.({ pharmacistPhoto: null })
+                          onNotify?.('Reset to default pharmacist photo.')
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>{t('resetDefaultPhoto')}</span>
+                      </button>
+                    )}
+                  </div>
+                  <div className="text-[10.5px] text-slate-500">
+                    {t('photoHint')}
+                  </div>
+                  {photoError && (
+                    <div className="text-[11px] font-semibold text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-2.5 py-1.5">
+                      {photoError}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] p-5 flex items-center gap-4">
-              <img
-                src={store.pharmacist.photoUrl}
-                alt={profileForm.pharmacistName}
-                className="w-20 h-24 rounded-xl object-cover object-top border-2 border-white shadow-sm"
-              />
-              <div className="text-xs space-y-1">
-                <div className="font-bold text-[#0F5C59] uppercase text-[10px]">Live Preview</div>
-                <div className="font-display text-base font-extrabold text-[#0F172A]">{profileForm.pharmacistName}</div>
-                <div className="font-mono font-bold text-[#0F5C59]">{profileForm.uppcId}</div>
-                <div className="font-mono text-[10.5px] text-slate-600">{profileForm.form20Number}</div>
-              </div>
+            {/* Optional Collapsible Licence Scan Previews (Form 20 / Form 21) */}
+            <div className="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setScansOpen((o) => !o)}
+                className="w-full px-5 py-3.5 flex items-center justify-between text-left text-xs font-extrabold text-[#0F172A] hover:bg-slate-50 cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <ImagePlus className="w-4 h-4 text-[#0D9488]" />
+                  <span>{t('licenceScansOptional')}</span>
+                </span>
+                <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform ${scansOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {scansOpen && (
+                <div className="px-5 pb-5 pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {[
+                    { key: 'form20', label: 'Form 20 Scan Preview', value: store.form20Scan, ref: form20InputRef },
+                    { key: 'form21', label: 'Form 21 Scan Preview', value: store.form21Scan, ref: form21InputRef },
+                  ].map((sc) => (
+                    <div key={sc.key} className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
+                      <div className="text-xs font-bold text-[#0F172A]">{sc.label}</div>
+                      {sc.value ? (
+                        <img src={sc.value} alt={sc.label} className="w-full h-32 object-cover rounded-lg border border-slate-200 bg-white" />
+                      ) : (
+                        <div className="w-full h-24 rounded-lg border border-dashed border-slate-300 bg-white flex items-center justify-center text-[11px] text-slate-400">
+                          No scan uploaded
+                        </div>
+                      )}
+                      <input
+                        ref={sc.ref}
+                        type="file"
+                        accept="image/png, image/jpeg, image/webp"
+                        onChange={(e) => handleImageUpload(e.target.files?.[0], sc.key)}
+                        className="hidden"
+                      />
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => sc.ref.current?.click()}
+                          className="px-3 py-1.5 rounded-lg bg-[#0F5C59] text-white text-[11px] font-bold cursor-pointer"
+                        >
+                          {t('uploadPhoto')}
+                        </button>
+                        {sc.value && (
+                          <button
+                            type="button"
+                            onClick={() => onUpdateStore?.({ [`${sc.key}Scan`]: null })}
+                            className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-semibold text-slate-600 cursor-pointer"
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}

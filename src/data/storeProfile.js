@@ -87,7 +87,7 @@ export const INITIAL_UPLOAD_AUDIT_LOG = [
   {
     id: 'AUD-902',
     timestamp: '2026-12-14T09:55:00+05:30',
-    fileName: 'retailgraph_export_dec14.xlsx',
+    fileName: 'retailgraph_export_dec14.csv',
     erp: 'RetailGraph',
     skuCount: 20,
     updatedBy: 'Arvind Mishra (UPPC-48219-A)',

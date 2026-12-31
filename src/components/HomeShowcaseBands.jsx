@@ -400,7 +400,7 @@ export function DosageConcernsBand({ onSelectForm, onSelectConcern }) {
     { label: 'Diabetes', ring: '#6D28D9', art: 'diabetes', cat: 'Diabetes' },
     { label: 'Fitness', ring: '#D97706', img: '/images/cat/fitness.jpg', cat: 'Vitamins & Ortho' },
     { label: 'Mom & Baby', ring: '#0D9488', img: '/images/cat/mom-baby.jpg', cat: 'All' },
-    { label: 'Skin Care', ring: '#2563EB', img: '/images/cat/personal-care.jpg', cat: 'Dermatology' },
+    { label: 'Skin Care', ring: '#1D4ED8', img: '/images/cat/personal-care.jpg', cat: 'Dermatology' },
   ]
 
   return (

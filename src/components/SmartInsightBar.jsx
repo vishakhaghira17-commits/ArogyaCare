@@ -113,7 +113,7 @@ export function SmartInsightBar({
               <div className="text-[10px] font-extrabold uppercase tracking-wider opacity-85">
                 {a.label}
               </div>
-              <div className="text-[11.5px] font-semibold truncate">{a.msg}</div>
+              <div className="text-[11.5px] font-semibold leading-snug whitespace-normal break-words">{a.msg}</div>
             </div>
           </button>
         )

@@ -1,42 +1,67 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ShieldCheck } from 'lucide-react'
+import {
+  ShieldCheck,
+  HeartPulse,
+  Activity,
+  Wind,
+  Droplets,
+  Pill,
+  Stethoscope,
+  Bandage,
+  Sparkles,
+  Baby,
+  Eye,
+  Bone,
+  Leaf,
+  FlaskConical,
+  Thermometer,
+  Dumbbell,
+  BriefcaseMedical,
+  Building2,
+  Syringe,
+  HeartHandshake,
+  Sun,
+  ShieldPlus,
+  Cross,
+  Sparkle,
+} from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 
-// Ring 1 — Inner Circle (6 Wellness Dishes)
+// Ring 1 — Inner Circle (6 Wellness Dishes — each has a UNIQUE visual!)
 export const WELLNESS_RING_6 = [
-  { label: 'Wellness', group: 'wellness', bg: '#EFFCF8', ring: '#0D9488', img: '/images/hero-pharmacist.jpg', cat: 'Vitamins & Ortho', section: 'self-care' },
-  { label: 'Fitness', group: 'wellness', bg: '#FFF6F0', ring: '#14B8A6', img: '/images/cat/fitness.jpg', cat: 'Vitamins & Ortho', section: 'self-care' },
-  { label: 'Personal Care', group: 'wellness', bg: '#FDF2F6', ring: '#0D9488', img: '/images/cat/personal-care.jpg', cat: 'Dermatology', section: 'self-care' },
-  { label: 'Homeopathy', group: 'wellness', bg: '#F9F4F6', ring: '#0A5C61', img: '/images/cat/homeopathy.jpg', cat: 'All', section: 'catalog-section' },
-  { label: 'Mom & Baby', group: 'wellness', bg: '#FFF2F5', ring: '#14B8A6', img: '/images/cat/mom-baby.jpg', cat: 'All', section: 'catalog-section' },
-  { label: 'Eye Care', group: 'wellness', bg: '#F2FBF8', ring: '#0D9488', img: '/images/cat/personal-care.jpg', cat: 'All', section: 'self-care' },
+  { label: 'Wellness', group: 'wellness', bg: '#CCFBF1', ring: '#0D9488', img: '/images/hero-pharmacist.jpg', cat: 'Vitamins & Ortho', section: 'self-care' },
+  { label: 'Fitness', group: 'wellness', bg: '#FFEDD5', ring: '#14B8A6', img: '/images/cat/fitness.jpg', cat: 'Vitamins & Ortho', section: 'self-care' },
+  { label: 'Personal Care', group: 'wellness', bg: '#FCE7F3', ring: '#0D9488', img: '/images/cat/personal-care.jpg', cat: 'Dermatology', section: 'self-care' },
+  { label: 'Homeopathy', group: 'wellness', bg: '#EDE9FE', ring: '#0A5C61', img: '/images/cat/homeopathy.jpg', cat: 'All', section: 'catalog-section' },
+  { label: 'Mom & Baby', group: 'wellness', bg: '#FFE4E6', ring: '#14B8A6', img: '/images/cat/mom-baby.jpg', cat: 'All', section: 'catalog-section' },
+  { label: 'Eye Care', group: 'wellness', bg: '#E0F2FE', ring: '#0284C7', icon: Eye, iconColor: '#0369A1', cat: 'All', section: 'self-care' },
 ]
 
-// Ring 2 — Middle Circle (6 Chronic Care Dishes)
+// Ring 2 — Middle Circle (6 Chronic Care Dishes — each has a UNIQUE crisp icon/photo!)
 export const CHRONIC_RING_6 = [
-  { label: 'Cardiac Care', group: 'chronic', bg: '#FFF1F2', ring: '#2563EB', img: '/images/cat/devices.jpg', cat: 'Cardiac Care', section: 'diabetes-cardiac' },
-  { label: 'Diabetes', group: 'chronic', bg: '#F3F2FF', ring: '#1D4ED8', img: '/images/cat/medicines.jpg', cat: 'Diabetes', section: 'diabetes-cardiac' },
-  { label: 'Respiratory', group: 'chronic', bg: '#E0F2FE', ring: '#2563EB', img: '/images/cat/devices.jpg', cat: 'Respiratory', section: 'devices-surgical' },
-  { label: 'Heart & BP', group: 'chronic', bg: '#FFF1F2', ring: '#3B82F6', img: '/images/cat/surgicals.jpg', cat: 'Cardiac Care', section: 'diabetes-cardiac' },
-  { label: 'Antibiotics', group: 'chronic', bg: '#EFF6FF', ring: '#1D4ED8', img: '/images/cat/medicines.jpg', cat: 'Antibiotics', section: 'salt-comparator' },
-  { label: 'Ortho Active', group: 'chronic', bg: '#FFF6F0', ring: '#2563EB', img: '/images/cat/fitness.jpg', cat: 'Vitamins & Ortho', section: 'self-care' },
+  { label: 'Cardiac Care', group: 'chronic', bg: '#FFE4E6', ring: '#2563EB', icon: HeartPulse, iconColor: '#BE123C', cat: 'Cardiac Care', section: 'diabetes-cardiac' },
+  { label: 'Diabetes', group: 'chronic', bg: '#EDE9FE', ring: '#1D4ED8', icon: Droplets, iconColor: '#6D28D9', cat: 'Diabetes', section: 'diabetes-cardiac' },
+  { label: 'Respiratory', group: 'chronic', bg: '#E0F2FE', ring: '#2563EB', icon: Wind, iconColor: '#0369A1', cat: 'Respiratory', section: 'devices-surgical' },
+  { label: 'Heart & BP', group: 'chronic', bg: '#DBEAFE', ring: '#1D4ED8', icon: Activity, iconColor: '#1E40AF', cat: 'Cardiac Care', section: 'diabetes-cardiac' },
+  { label: 'Antibiotics', group: 'chronic', bg: '#DCFCE7', ring: '#2563EB', icon: Syringe, iconColor: '#15803D', cat: 'Antibiotics', section: 'salt-comparator' },
+  { label: 'Ortho Active', group: 'chronic', bg: '#FEF3C7', ring: '#2563EB', icon: Bone, iconColor: '#B45309', cat: 'Vitamins & Ortho', section: 'self-care' },
 ]
 
-// Ring 3 — Outer Circle (12 All Departments Dishes)
+// Ring 3 — Outer Circle (12 All Departments Dishes — zero duplicate photos!)
 export const DEPARTMENTS_RING_12 = [
-  { label: 'Devices', group: 'departments', bg: '#FFF0F3', ring: '#DB2777', img: '/images/cat/devices.jpg', cat: 'Surgical / ICU', section: 'devices-surgical' },
-  { label: 'Surgicals', group: 'departments', bg: '#F0F7FF', ring: '#0284C7', img: '/images/cat/surgicals.jpg', cat: 'Surgical / ICU', section: 'devices-surgical' },
-  { label: 'Medicines', group: 'departments', bg: '#FFF0EB', ring: '#F97316', img: '/images/cat/medicines.jpg', cat: 'Fever & Pain', section: 'catalog-section' },
-  { label: 'Pain Relief', group: 'departments', bg: '#FFF0EB', ring: '#EA580C', img: '/images/cat/medicines.jpg', cat: 'Fever & Pain', section: 'catalog-section' },
-  { label: 'Ayurveda', group: 'departments', bg: '#F2FAF5', ring: '#059669', img: '/images/cat/ayurveda.jpg', cat: 'Gastro & Acidity', section: 'self-care' },
-  { label: 'Herbal Oils', group: 'departments', bg: '#F2FAF5', ring: '#15803D', img: '/images/cat/ayurveda.jpg', cat: 'Gastro & Acidity', section: 'catalog-section' },
-  { label: 'First Aid', group: 'departments', bg: '#F0F7FF', ring: '#0284C7', img: '/images/cat/surgicals.jpg', cat: 'Surgical / ICU', section: 'devices-surgical' },
-  { label: 'Skin & Derma', group: 'departments', bg: '#FDF2F6', ring: '#E11D48', img: '/images/cat/personal-care.jpg', cat: 'Dermatology', section: 'self-care' },
-  { label: 'Drops & Care', group: 'departments', bg: '#F9F4F6', ring: '#7C3AED', img: '/images/cat/homeopathy.jpg', cat: 'All', section: 'catalog-section' },
-  { label: 'Infant Health', group: 'departments', bg: '#FFF2F5', ring: '#EC4899', img: '/images/cat/mom-baby.jpg', cat: 'All', section: 'catalog-section' },
-  { label: 'Vital Monitors', group: 'departments', bg: '#FFF0F3', ring: '#BE185D', img: '/images/cat/devices.jpg', cat: 'Cardiac Care', section: 'devices-surgical' },
+  { label: 'Devices', group: 'departments', bg: '#FCE7F3', ring: '#DB2777', img: '/images/cat/devices.jpg', cat: 'Surgical / ICU', section: 'devices-surgical' },
+  { label: 'Surgicals', group: 'departments', bg: '#DBEAFE', ring: '#0284C7', img: '/images/cat/surgicals.jpg', cat: 'Surgical / ICU', section: 'devices-surgical' },
+  { label: 'Medicines', group: 'departments', bg: '#FFEDD5', ring: '#F97316', img: '/images/cat/medicines.jpg', cat: 'Fever & Pain', section: 'catalog-section' },
+  { label: 'Pain Relief', group: 'departments', bg: '#FEE2E2', ring: '#DC2626', icon: Pill, iconColor: '#B91C1C', cat: 'Fever & Pain', section: 'catalog-section' },
+  { label: 'Ayurveda', group: 'departments', bg: '#DCFCE7', ring: '#059669', img: '/images/cat/ayurveda.jpg', cat: 'Gastro & Acidity', section: 'self-care' },
+  { label: 'Herbal Oils', group: 'departments', bg: '#D1FAE5', ring: '#047857', icon: Leaf, iconColor: '#065F46', cat: 'Gastro & Acidity', section: 'catalog-section' },
+  { label: 'First Aid', group: 'departments', bg: '#E0E7FF', ring: '#4F46E5', icon: BriefcaseMedical, iconColor: '#3730A3', cat: 'Surgical / ICU', section: 'devices-surgical' },
+  { label: 'Skin & Derma', group: 'departments', bg: '#FCE7F3', ring: '#BE185D', icon: Sparkles, iconColor: '#9D174D', cat: 'Dermatology', section: 'self-care' },
+  { label: 'Drops & Care', group: 'departments', bg: '#F3E8FF', ring: '#7C3AED', icon: FlaskConical, iconColor: '#6B21A8', cat: 'All', section: 'catalog-section' },
+  { label: 'Infant Health', group: 'departments', bg: '#FFE4E6', ring: '#E11D48', icon: Baby, iconColor: '#BE123C', cat: 'All', section: 'catalog-section' },
+  { label: 'Vital Monitors', group: 'departments', bg: '#CCFBF1', ring: '#0F766E', icon: Thermometer, iconColor: '#115E59', cat: 'Cardiac Care', section: 'devices-surgical' },
   { label: 'Hazratganj Desk', group: 'departments', bg: '#E6FAF7', ring: '#066A63', img: '/storefront-arogyacare.jpg', cat: 'All', route: '/location' },
 ]
 
@@ -80,15 +105,23 @@ export function ConcentricAllInOnePlate({ activeRing, onPickDish, getLabel }) {
               className={`${sizeClass} rounded-full overflow-hidden shadow-[0_6px_16px_rgba(15,23,42,0.16)] flex items-center justify-center`}
               style={{
                 backgroundColor: item.bg,
-                border: `1px solid ${item.ring}`,
+                border: `1.5px solid ${item.ring}`,
               }}
             >
-              <img
-                src={item.img}
-                alt={item.label}
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
+              {item.icon ? (
+                React.createElement(item.icon, {
+                  className: 'w-4 h-4 sm:w-7 sm:h-7 md:w-8 md:h-8',
+                  style: { color: item.iconColor || item.ring },
+                  strokeWidth: 2,
+                })
+              ) : (
+                <img
+                  src={item.img}
+                  alt={item.label}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              )}
             </span>
 
             <span className="inline-block mt-0.5 sm:mt-1 px-1 py-[1px] sm:px-1.5 sm:py-0.5 rounded-full bg-white/95 border border-[#E2E8F0] shadow-sm text-[6.5px] sm:text-[9px] md:text-[10px] font-bold text-[#0F172A] group-hover:text-[#0D9488] group-hover:border-[#0D9488] whitespace-nowrap leading-none max-w-[54px] sm:max-w-none truncate">

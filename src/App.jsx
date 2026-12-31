@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2 } from 'lucide-react'
-import { INITIAL_STORE_PROFILE } from './data/storeProfile'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { MedicineDetailDrawer } from './components/MedicineDetailDrawer'
@@ -21,10 +20,10 @@ import { FloatingHelpCall } from './components/FloatingHelpCall'
 import { LanguagePrompt } from './components/LanguageUI'
 import { useLanguage } from './context/LanguageContext'
 import { InventoryProvider, useInventory } from './context/InventoryContext'
+import { StoreProfileProvider, useStoreProfile } from './context/StoreProfileContext'
 import { STORE_COORDS } from './utils/geo'
 
 const STORAGE_KEYS = {
-  store: 'arogyacare_store_v3',
   counter: 'arogyacare_counter_v3',
   mode: 'arogyacare_mode_v3',
   userLoc: 'arogyacare_user_location',
@@ -60,10 +59,26 @@ function AppShell() {
     commitCleanImport,
     resetToDefault,
   } = useInventory()
+  const { store: baseStore, updateStore, resetStoreProfile } = useStoreProfile()
 
-  const [store, setStore] = useState(() => loadJSON(STORAGE_KEYS.store, INITIAL_STORE_PROFILE))
+  // Derive Box 3 ERP source strictly from the currently active inventory dataset (fixes 5000 vs 22 sync!)
+  const store = useMemo(() => {
+    const activeCount = medicines.length
+    const isStress = activeCount > 100 && lastUploadStats?.fileName
+    const erpSource = isStress
+      ? lastUploadStats.fileName
+      : activeCount === 22 && lastUploadStats?.fileName === 'marg_stock_lko_2026-12-28.csv'
+        ? 'Marg ERP 9+ CSV Export'
+        : lastUploadStats?.fileName || baseStore.erpSource
+    return {
+      ...baseStore,
+      erpSource,
+    }
+  }, [baseStore, medicines.length, lastUploadStats])
+
   const [mode, setMode] = useState(() => loadJSON(STORAGE_KEYS.mode, 'retail'))
   const [userLocation, setUserLocation] = useState(() => loadJSON(STORAGE_KEYS.userLoc, DEFAULT_USER_LOC))
+  const [inlineActionsVisible, setInlineActionsVisible] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [counterEntries, setCounterEntries] = useState(() =>
@@ -111,7 +126,6 @@ function AppShell() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, hash, state])
 
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.store, JSON.stringify(store)) } catch {} }, [store])
   useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.counter, JSON.stringify(counterEntries)) } catch {} }, [counterEntries])
   useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.mode, JSON.stringify(mode)) } catch {} }, [mode])
   useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.userLoc, JSON.stringify(userLocation)) } catch {} }, [userLocation])
@@ -156,20 +170,20 @@ function AppShell() {
 
   const handleCommitImport = (cleanRows, meta) => {
     const nowIso = commitCleanImport(cleanRows, meta)
-    setStore((prev) => ({
-      ...prev,
+    updateStore({
       lastUpdatedAt: nowIso,
-      erpSource: meta?.fileName ? `Uploaded: ${meta.fileName.slice(0, 28)}` : 'Marg ERP 9+ CSV Export',
-    }))
+      erpSource: meta?.fileName || 'Marg ERP 9+ CSV Export',
+    })
   }
 
   const handleResetDemo = () => {
-    setStore(INITIAL_STORE_PROFILE)
+    resetStoreProfile()
     resetToDefault()
   }
 
   const hideFab =
     showLangPrompt ||
+    inlineActionsVisible ||
     Boolean(activeMedicine) ||
     Boolean(activeVideo) ||
     Boolean(activeArticle) ||
@@ -215,6 +229,7 @@ function AppShell() {
                 onToggleSave={handleToggleSave}
                 onSelectMedicine={(med) => setActiveMedicine(med)}
                 onOpenQrQuick={() => setQrOpen(true)}
+                onInlineActionsVisible={setInlineActionsVisible}
               />
             }
           />
@@ -276,7 +291,7 @@ function AppShell() {
             element={
               <Admin
                 store={store}
-                onUpdateStore={(p) => setStore((s) => ({ ...s, ...p }))}
+                onUpdateStore={updateStore}
                 medicines={medicines}
                 onUpdateMedicine={updateMedicine}
                 onCommitImport={handleCommitImport}
@@ -345,8 +360,10 @@ function AppShell() {
 
 export default function App() {
   return (
-    <InventoryProvider>
-      <AppShell />
-    </InventoryProvider>
+    <StoreProfileProvider>
+      <InventoryProvider>
+        <AppShell />
+      </InventoryProvider>
+    </StoreProfileProvider>
   )
 }

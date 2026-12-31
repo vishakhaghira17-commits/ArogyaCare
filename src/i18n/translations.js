@@ -212,6 +212,10 @@ export const translations = {
     clearAll: 'Clear All',
     navAuditTable: 'Audit Table',
     navTransparency: 'PTR / PTC',
+    uploadPhoto: 'Upload Photo',
+    resetDefaultPhoto: 'Reset Default Photo',
+    photoHint: 'PNG, JPG, or WebP (auto-compressed to ~20 KB)',
+    licenceScansOptional: 'Licence Scan Previews (Form 20 / Form 21 — optional)',
     skus: 'SKUs',
   },
   hi: {
@@ -362,6 +366,10 @@ export const translations = {
     clearAll: 'सब हटाएँ',
     navAuditTable: 'ऑडिट तालिका',
     navTransparency: 'PTR / PTC',
+    uploadPhoto: 'फ़ोटो अपलोड करें',
+    resetDefaultPhoto: 'डिफ़ॉल्ट फ़ोटो पुनर्स्थापित करें',
+    photoHint: 'PNG, JPG, या WebP (स्वतः ~20 KB में संपीड़ित)',
+    licenceScansOptional: 'लाइसेंस स्कैन पूर्वावलोकन (फ़ॉर्म 20 / फ़ॉर्म 21 — वैकल्पिक)',
     skus: 'दवाइयाँ',
   },
 }

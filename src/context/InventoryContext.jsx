@@ -29,15 +29,25 @@ export function InventoryProvider({ children }) {
     return seedMedicines()
   })
 
-  const [auditLog, setAuditLog] = useState(() => loadJSON(AUDIT_KEY, INITIAL_UPLOAD_AUDIT_LOG))
-  const [lastUploadStats, setLastUploadStats] = useState(() =>
-    loadJSON(STATS_KEY, {
+  const [auditLog, setAuditLog] = useState(() => {
+    const raw = loadJSON(AUDIT_KEY, INITIAL_UPLOAD_AUDIT_LOG)
+    if (!Array.isArray(raw)) return INITIAL_UPLOAD_AUDIT_LOG
+    // Drop orphaned 5,000-row stress-test entries when only 22 persisted SKUs reload after refresh
+    const cleaned = raw.filter(
+      (r) => !(String(r.fileName || '').includes('stress_test_5000') && medicines.length < 1000)
+    )
+    return cleaned.length > 0 ? cleaned : INITIAL_UPLOAD_AUDIT_LOG
+  })
+  const [lastUploadStats, setLastUploadStats] = useState(() => {
+    const saved = loadJSON(STATS_KEY, null)
+    if (saved && saved.cleanImported === medicines.length) return saved
+    return {
       fileName: 'marg_stock_lko_2026-12-28.csv',
-      cleanImported: 22,
+      cleanImported: medicines.length,
       badSkipped: 0,
       timestamp: '2026-12-28T09:42:00+05:30',
-    })
-  )
+    }
+  })
 
   useEffect(() => {
     try {
@@ -49,12 +59,20 @@ export function InventoryProvider({ children }) {
   }, [medicines])
 
   useEffect(() => {
-    try { localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLog)) } catch { /* ignore */ }
-  }, [auditLog])
+    try {
+      if (medicines.length <= 1500) {
+        localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLog))
+      }
+    } catch { /* ignore */ }
+  }, [auditLog, medicines.length])
 
   useEffect(() => {
-    try { localStorage.setItem(STATS_KEY, JSON.stringify(lastUploadStats)) } catch { /* ignore */ }
-  }, [lastUploadStats])
+    try {
+      if (medicines.length <= 1500) {
+        localStorage.setItem(STATS_KEY, JSON.stringify(lastUploadStats))
+      }
+    } catch { /* ignore */ }
+  }, [lastUploadStats, medicines.length])
 
   const counts = useMemo(
     () =>
