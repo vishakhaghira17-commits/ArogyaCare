@@ -65,7 +65,7 @@ import {
   HoldToConfirmButton,
   ToggleSquash,
 } from '../components/MotionPrimitives'
-import { QrStandeeCard } from '../components/QrPosterModal'
+import { QrStandeeCard, QrPrintPortal } from '../components/QrPosterModal'
 
 const TABS = [
   { id: 'upload', label: 'Upload Stock (CSV)', icon: UploadCloud },
@@ -481,33 +481,36 @@ export function Admin({
 
       {/* Expandable Inline QR Poster Panel */}
       {qrOpen && (
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6">
-          <div className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-sm font-extrabold text-[#0F172A]">Printable Counter QR Standee</div>
-              <div className="flex items-center gap-2">
-                {['A4', 'A5'].map((sz) => (
+        <>
+          <QrPrintPortal store={store} size={posterSize} posterLang="both" />
+          <div className="no-print max-w-[1360px] mx-auto px-4 sm:px-6 pt-6">
+            <div className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-sm font-extrabold text-[#0F172A]">Printable Counter QR Standee</div>
+                <div className="flex items-center gap-2">
+                  {['A4', 'A5'].map((sz) => (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => setPosterSize(sz)}
+                      className={`px-3 py-1 rounded-lg text-xs font-bold border cursor-pointer ${posterSize === sz ? 'bg-[#0F5C59] text-white border-[#0F5C59]' : 'bg-white border-slate-200'}`}
+                    >
+                      {sz}
+                    </button>
+                  ))}
                   <button
-                    key={sz}
                     type="button"
-                    onClick={() => setPosterSize(sz)}
-                    className={`px-3 py-1 rounded-lg text-xs font-bold border ${posterSize === sz ? 'bg-[#0F5C59] text-white border-[#0F5C59]' : 'bg-white border-slate-200'}`}
+                    onClick={() => window.print()}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F172A] text-white text-xs font-bold cursor-pointer"
                   >
-                    {sz}
+                    <Printer className="w-3.5 h-3.5" /> Print / Save PDF
                   </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F172A] text-white text-xs font-bold cursor-pointer"
-                >
-                  <Printer className="w-3.5 h-3.5" /> Print / Save PDF
-                </button>
+                </div>
               </div>
+              <QrStandeeCard store={store} size={posterSize} />
             </div>
-            <QrStandeeCard store={store} size={posterSize} />
           </div>
-        </div>
+        </>
       )}
 
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 space-y-6">

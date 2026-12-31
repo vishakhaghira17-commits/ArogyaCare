@@ -319,37 +319,85 @@
   scrollbar-width: none;
 }
 
+.qr-print-portal {
+  display: none;
+}
+
 @media print {
   @page {
-    margin: 0.4in;
+    size: A4 portrait;
+    margin: 10mm;
   }
 
+  html,
   body {
+    height: auto !important;
+    overflow: visible !important;
     background: #ffffff !important;
     color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
+  /* Hide entire app chrome, modal backdrop, headers, footers & language bar */
+  body.printing-qr-poster > #root,
   .no-print {
     display: none !important;
   }
 
+  body.printing-qr-poster > .qr-print-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
   .print-only-poster {
     display: block !important;
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: 99999 !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 175mm !important;
+    margin: 0 auto !important;
     background: #ffffff !important;
     box-shadow: none !important;
-    border: 2px solid #0A5C61 !important;
-    margin: 0 auto !important;
-    padding: 24px !important;
+    border: 2px solid #0B6E69 !important;
+    border-radius: 14px !important;
+    overflow: visible !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-only-poster * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-only-poster .qr-print-frame {
+    width: 220px !important;
+    height: 220px !important;
+    padding: 10px !important;
+    background: #ffffff !important;
+    border: 2px solid #0F172A !important;
+    border-radius: 14px !important;
+  }
+
+  .print-only-poster .qr-print-frame svg,
+  .print-only-poster .qr-print-frame canvas,
+  .print-only-poster .qr-print-frame img {
     width: 100% !important;
+    height: 100% !important;
     max-width: 100% !important;
+    max-height: 100% !important;
   }
 
   .print-poster-a5 {
     max-width: 148mm !important;
-    min-height: 200mm !important;
   }
 }
 
