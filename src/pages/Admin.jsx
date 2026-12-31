@@ -103,6 +103,7 @@ export function Admin({
   const [isDragging, setIsDragging] = useState(false)
   const [fileError, setFileError] = useState('')
   const [staged, setStaged] = useState(null) // { fileName, headers, rows, mapping }
+  const [loadedBanner, setLoadedBanner] = useState('')
   const [importState, setImportState] = useState('idle')
   const [importProgress, setImportProgress] = useState(0)
 
@@ -199,9 +200,20 @@ export function Admin({
   const handleStress5000 = () => {
     setFileError('')
     const generated = generate5000RealisticRows(5000)
-    setStaged(generated)
-    setImportState('idle')
-    onNotify?.('Generated 5,000 realistic Indian pharmacy rows for sanitization & validation!')
+    const result = validateMappedRows(generated.rows, generated.mapping)
+    if (result.cleanRows.length > 0) {
+      onCommitImport?.(result.cleanRows, {
+        fileName: generated.fileName,
+        erp: 'Marg ERP 9+',
+        badSkipped: result.issues.length,
+        updatedBy: `${store.pharmacist.name} (${store.pharmacist.uppcId})`,
+      })
+      setStaged(null)
+      setImportState('idle')
+      const msg = `Loaded ${result.cleanRows.length.toLocaleString('en-IN')} demo rows — active across Analytics, Catalog & Homepage`
+      setLoadedBanner(msg)
+      onNotify?.(msg)
+    }
   }
 
   const validation = useMemo(() => {
@@ -564,6 +576,28 @@ export function Admin({
                   After selecting a file, your rows are checked automatically before anything saves.
                 </div>
               </div>
+
+              {loadedBanner && (
+                <div className="rounded-xl bg-[#F0FDF4] border border-[#BBF7D0] px-4 py-3 text-xs text-[#15803D] font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <span>{loadedBanner}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('analytics')}
+                    className="text-[11px] font-bold underline whitespace-nowrap self-start sm:self-auto cursor-pointer"
+                  >
+                    Open Analytics →
+                  </button>
+                </div>
+              )}
+
+              {medicines.length > 1500 && (
+                <div className="rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] px-4 py-2 text-[11px] text-[#1E40AF]">
+                  Active session mode: all <strong>{medicines.length.toLocaleString('en-IN')}</strong> rows are live across Analytics, Quick-Edit Stock, Audit Table, Export CSV &amp; Homepage. Browser refresh restores the saved 22 demo rows (storage quota protection).
+                </div>
+              )}
 
               {fileError && (
                 <div className="rounded-xl bg-[#FEF2F2] border border-[#FECACA] p-3 text-xs text-[#991B1B] font-semibold flex items-center gap-2">
@@ -997,6 +1031,7 @@ export function Admin({
                   durationMs={900}
                   onConfirm={() => {
                     onResetDemo?.()
+                    setLoadedBanner('')
                     onNotify?.('Inventory & audit log restored to default 22 demo SKUs.')
                   }}
                   className="px-3.5 py-2 text-xs"

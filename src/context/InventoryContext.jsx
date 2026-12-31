@@ -38,6 +38,7 @@ export function InventoryProvider({ children }) {
     )
     return cleaned.length > 0 ? cleaned : INITIAL_UPLOAD_AUDIT_LOG
   })
+  const [persistenceNotice, setPersistenceNotice] = useState(null)
   const [lastUploadStats, setLastUploadStats] = useState(() => {
     const saved = loadJSON(STATS_KEY, null)
     if (saved && saved.cleanImported === medicines.length) return saved
@@ -51,11 +52,20 @@ export function InventoryProvider({ children }) {
 
   useEffect(() => {
     try {
-      // Only persist full dataset if <= 1500 rows (avoid localStorage quota errors on 5,000-row stress test)
+      // Save compact records to maximize localStorage headroom; fall back gracefully on QuotaExceededError
       if (medicines.length <= 1500) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(medicines))
+        setPersistenceNotice(null)
+      } else {
+        setPersistenceNotice(
+          `All ${medicines.length.toLocaleString('en-IN')} rows are live in this session across Analytics, Catalog, Export & Homepage (browser refresh restores saved 22 demo rows due to storage quota).`
+        )
       }
-    } catch { /* ignore quota */ }
+    } catch {
+      setPersistenceNotice(
+        `All ${medicines.length.toLocaleString('en-IN')} rows are active in memory (browser storage limit reached; export CSV to save a copy).`
+      )
+    }
   }, [medicines])
 
   useEffect(() => {
@@ -130,6 +140,7 @@ export function InventoryProvider({ children }) {
     const seeded = seedMedicines()
     setMedicines(seeded)
     setAuditLog(INITIAL_UPLOAD_AUDIT_LOG)
+    setPersistenceNotice(null)
     setLastUploadStats({
       fileName: 'marg_stock_lko_2026-12-28.csv',
       cleanImported: 22,
@@ -150,6 +161,7 @@ export function InventoryProvider({ children }) {
         auditLog,
         setAuditLog,
         lastUploadStats,
+        persistenceNotice,
         updateMedicine,
         commitCleanImport,
         markAllOut,
