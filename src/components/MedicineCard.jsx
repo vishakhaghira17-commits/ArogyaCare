@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion, AnimatePresence } from 'framer-motion'
-import { ClipboardPlus, Check, RotateCcw, Layers, ShieldAlert } from 'lucide-react'
+import { ClipboardPlus, Check, Layers, ShieldAlert } from 'lucide-react'
 import { STATUS_META, formatINR } from '../data/medicines'
 import { MedicinePackSvg } from './MedicinePackSvg'
 import { useLanguage } from '../context/LanguageContext'
@@ -135,16 +135,11 @@ export function MedicineCard({
               <MedicinePackSvg medicine={medicine} className="w-full h-full" />
             </div>
 
-            {/* Brand Name + Hint Pill */}
-            <div className="space-y-1.5 sm:space-y-2 text-center">
+            {/* Brand Name */}
+            <div className="pt-1 pb-0.5 text-center">
               <h3 className="font-display text-xs sm:text-[15px] font-extrabold text-[#0F172A] leading-snug line-clamp-2 min-h-[2rem] sm:min-h-[2.4rem] flex items-center justify-center">
                 {medicine.brand}
               </h3>
-              <div className="inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#DCF7F1] border border-[#99F6E4] text-[#066A63] text-[9px] sm:text-[10.5px] font-bold">
-                <RotateCcw className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                <span className="hidden md:inline">{t('hoverForDetails')}</span>
-                <span className="md:hidden">{t('clickForDetails')}</span>
-              </div>
             </div>
           </div>
 
