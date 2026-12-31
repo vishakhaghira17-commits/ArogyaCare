@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   MapPin,
@@ -45,7 +46,10 @@ export function Location({ store, userLocation, selectedLocation, setSelectedLoc
   }
 
   return (
-    <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <Link to="/" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F5C59] hover:text-[#0D9488]">
+        ← Back to Overview
+      </Link>
       {/* Page Header Band */}
       <div className="rounded-2xl bg-gradient-to-r from-[#074F4B] via-[#0B6E69] to-[#0E7F79] text-white p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-card">
         <div className="space-y-2 max-w-2xl">

@@ -134,7 +134,7 @@ export function Footer({ store }) {
             </div>
           </div>
           <div className="text-[10.5px] text-teal-100/80 border-t border-white/15 pt-2 flex flex-col md:flex-row md:items-center justify-between gap-1">
-            <span>{t('footerAdvisory')}</span>
+            <span>Educational prototype using sample pharmacy data — no online sale, payment, or delivery of medicines. {t('footerAdvisory')}</span>
             <span className="shrink-0">© {new Date().getFullYear()} {store.name}, Lucknow</span>
           </div>
         </div>

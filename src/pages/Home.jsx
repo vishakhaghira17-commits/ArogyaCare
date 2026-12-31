@@ -1,101 +1,44 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import React, { useMemo, useRef } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import {
-  SearchX,
-  RotateCcw,
+  Search,
+  Phone,
+  MessageCircle,
+  Navigation,
+  QrCode,
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
-  RefreshCw,
-  Filter,
-  LayoutGrid,
-  Table2,
-  ArrowUpDown,
+  Stethoscope,
+  Bone,
+  Leaf,
+  Clock,
+  ShieldCheck,
+  FileCheck2,
+  ReceiptIndianRupee,
 } from 'lucide-react'
 import { ComplianceBento } from '../components/ComplianceBento'
+import { ScallopedAwning } from '../components/Header'
 import { SplitCommandHero } from '../components/SplitCommandHero'
+import { SmartInsightBar } from '../components/SmartInsightBar'
 import {
-  CounterRibbonBand,
-  VerificationPulseStrip,
   BillDecoderBand,
   SaltComparatorBand,
   HealthConcernTicker,
 } from '../components/ChampionshipBands'
 import {
   TopCategoriesGrid,
-  AlabasterShowcaseBand,
   DosageConcernsBand,
   CircularsAccordionBar,
 } from '../components/HomeShowcaseBands'
 import { DepartmentPlatterBand } from '../components/DepartmentPlatter'
-import { ManufacturerMarquee } from '../components/ManufacturerMarquee'
 import { StoreSpotlight } from '../components/StoreSpotlight'
-import {
-  PriceWatchBand,
-  WellnessVideosBand,
-  HealthNewsBand,
-  InSeasonBand,
-  SpecialistSpeakBand,
-  SectionHeader,
-} from '../components/EditorialSections'
-import { FilterPanelContent, MobileFilterSheet } from '../components/FilterSidebar'
+import { FaqSection } from '../components/FaqSection'
 import { MedicineCard } from '../components/MedicineCard'
-import { MedicineTable } from '../components/MedicineTable'
-import { CatalogSkeletonGrid, CatalogSkeletonTable } from '../components/SkeletonLoader'
 import { DoodleWallpaper } from '../components/DoodleWallpaper'
-import { RollingNumber, ElasticTabGroup } from '../components/MotionPrimitives'
-import { FamilyCareCard } from '../components/FamilyCareCard'
+import { formatDisplayDate } from '../data/medicines'
 import { useLanguage } from '../context/LanguageContext'
-
-function ColoredShelf({ title, subtitle, badge, medicines, mode, counterIds, onToggleSave, onSelectMedicine, containerClass, doodleColor = '#FFFFFF', doodleOpacity = 0.11 }) {
-  const scrollRef = useRef(null)
-  return (
-    <motion.div
-      initial={{ opacity: 0.45, y: 26, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: false, amount: 'some' }}
-      transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative isolate rounded-xl sm:rounded-2xl ${containerClass} text-white p-3.5 sm:p-6 shadow-card overflow-hidden will-change-transform`}
-    >
-      <DoodleWallpaper color={doodleColor} opacity={doodleOpacity} parallax={14} />
-
-      {/* Diagonal glass sheen sweep on every scroll-in (desktop + mobile!) */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ x: '-120%' }}
-        whileInView={{ x: '150%' }}
-        viewport={{ once: false, amount: 'some' }}
-        transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent z-[1]"
-      />
-
-      <div className="mb-3 sm:mb-4 relative z-10">
-        <SectionHeader
-          eyebrow={badge}
-          title={title}
-          subtitle={subtitle}
-          dark
-          viewAllTo="/categories"
-          onScrollLeft={() => scrollRef.current?.scrollBy({ left: -320, behavior: 'smooth' })}
-          onScrollRight={() => scrollRef.current?.scrollBy({ left: 320, behavior: 'smooth' })}
-        />
-      </div>
-      <div ref={scrollRef} className="relative z-10 flex gap-2.5 sm:gap-3.5 overflow-x-auto no-scrollbar pb-1 pt-2 snap-x">
-        {medicines.map((med, i) => (
-          <div key={med.id} className="w-[164px] sm:w-[258px] shrink-0 snap-start">
-            <MedicineCard
-              medicine={med}
-              mode={mode}
-              saved={counterIds.has(med.id)}
-              onToggleSave={onToggleSave}
-              onCheckAvailability={onSelectMedicine}
-              index={i}
-            />
-          </div>
-        ))}
-      </div>
-    </motion.div>
-  )
-}
 
 export function Home({
   store,
@@ -105,55 +48,16 @@ export function Home({
   setMode,
   searchQuery,
   setSearchQuery,
-  searchScope = 'all',
   selectedCategory,
   setSelectedCategory,
-  quickFilterTrigger,
   counterIds,
   onToggleSave,
   onSelectMedicine,
   onOpenQrQuick,
-  onWatchVideo,
-  onReadArticle,
 }) {
-  const { t } = useLanguage()
-  const [selectedCategories, setSelectedCategories] = useState([])
-  const [selectedManufacturers, setSelectedManufacturers] = useState([])
-  const [selectedStatuses, setSelectedStatuses] = useState([])
-  const [selectedForms, setSelectedForms] = useState([])
-  const [inStockOnly, setInStockOnly] = useState(false)
-  const [maxPrice, setMaxPrice] = useState(2000)
-  const [minSavingsPct, setMinSavingsPct] = useState(0)
-  const [sortBy, setSortBy] = useState('relevance')
-  const [viewMode, setViewMode] = useState('grid')
-  const [mobileFilterOpen, setMobileFilterOpen] = useState(false)
-  const [page, setPage] = useState(1)
-  const [isSkeleton, setIsSkeleton] = useState(false)
-  const firstRenderRef = useRef(true)
-
-  const pageSize = viewMode === 'grid' ? 8 : 10
-
-  useEffect(() => {
-    if (selectedCategory && selectedCategory !== 'All') setSelectedCategories([selectedCategory])
-    else if (selectedCategory === 'All') setSelectedCategories([])
-  }, [selectedCategory])
-
-  useEffect(() => {
-    if (quickFilterTrigger === 'in_stock') setInStockOnly(true)
-    else if (quickFilterTrigger === 'savings') {
-      setMinSavingsPct(15)
-      setSortBy('savings')
-    }
-  }, [quickFilterTrigger])
-
-  useEffect(() => { setPage(1) }, [selectedCategories, selectedManufacturers, selectedStatuses, selectedForms, inStockOnly, maxPrice, minSavingsPct, searchQuery, sortBy, viewMode])
-
-  useEffect(() => {
-    setIsSkeleton(true)
-    const t = setTimeout(() => setIsSkeleton(false), firstRenderRef.current ? 520 : 380)
-    firstRenderRef.current = false
-    return () => clearTimeout(t)
-  }, [viewMode, mode, inStockOnly, selectedCategories, selectedManufacturers, selectedStatuses, selectedForms, minSavingsPct, searchQuery, sortBy, page])
+  const { lang } = useLanguage()
+  const navigate = useNavigate()
+  const shelfRef = useRef(null)
 
   const counts = useMemo(
     () =>
@@ -170,116 +74,34 @@ export function Home({
     [medicines]
   )
 
-  const altCountMap = useMemo(() => {
-    const groupCounts = medicines.reduce((acc, m) => {
-      acc[m.saltGroup] = (acc[m.saltGroup] || 0) + 1
-      return acc
-    }, {})
-    return medicines.reduce((acc, m) => {
-      acc[m.id] = Math.max(0, (groupCounts[m.saltGroup] || 1) - 1)
-      return acc
-    }, {})
-  }, [medicines])
-
-  const toggleItem = (arr, setArr, val) =>
-    setArr(arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val])
-
-  const filteredMedicines = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
-    const list = medicines.filter((m) => {
-      const pctBelow = m.mrp > 0 ? Math.round(((m.mrp - m.ptc) / m.mrp) * 100) : 0
-      if (inStockOnly && m.status !== 'in_stock') return false
-      if (selectedStatuses.length > 0 && !selectedStatuses.includes(m.status)) return false
-      if (selectedCategories.length > 0 && !selectedCategories.includes(m.category)) return false
-      if (selectedManufacturers.length > 0 && !selectedManufacturers.includes(m.manufacturer)) return false
-      if (selectedForms.length > 0 && !selectedForms.includes(m.form)) return false
-      if (m.mrp > maxPrice) return false
-      if (pctBelow < minSavingsPct) return false
-      if (q) {
-        let hit = false
-        if (searchScope === 'brand') hit = m.brand.toLowerCase().includes(q)
-        else if (searchScope === 'salt') hit = m.genericSalt.toLowerCase().includes(q)
-        else if (searchScope === 'manufacturer') hit = m.manufacturer.toLowerCase().includes(q)
-        else {
-          hit =
-            m.brand.toLowerCase().includes(q) ||
-            m.genericSalt.toLowerCase().includes(q) ||
-            m.manufacturer.toLowerCase().includes(q) ||
-            m.category.toLowerCase().includes(q)
-        }
-        if (!hit) return false
-      }
-      return true
-    })
-
-    const pct = (m) => (m.mrp > 0 ? (m.mrp - m.ptc) / m.mrp : 0)
-    return [...list].sort((a, b) => {
-      if (sortBy === 'savings') return pct(b) - pct(a)
-      if (sortBy === 'price_asc') return a.mrp - b.mrp
-      if (sortBy === 'price_desc') return b.mrp - a.mrp
-      if (sortBy === 'name_asc') return a.brand.localeCompare(b.brand)
-      const rank = { in_stock: 0, low_stock: 1, out_of_stock: 2 }
-      return (rank[a.status] ?? 3) - (rank[b.status] ?? 3)
-    })
-  }, [medicines, searchQuery, searchScope, inStockOnly, selectedStatuses, selectedCategories, selectedManufacturers, selectedForms, maxPrice, minSavingsPct, sortBy])
-
-  const totalPages = Math.max(1, Math.ceil(filteredMedicines.length / pageSize))
-  const safePage = Math.min(page, totalPages)
-  const paginatedMedicines = filteredMedicines.slice((safePage - 1) * pageSize, safePage * pageSize)
-
-  const handleClearAll = () => {
-    setSelectedCategories([])
-    setSelectedManufacturers([])
-    setSelectedStatuses([])
-    setSelectedForms([])
-    setInStockOnly(false)
-    setMaxPrice(2000)
-    setMinSavingsPct(0)
-    setSearchQuery('')
-    setSortBy('relevance')
-    setSelectedCategory('All')
-  }
-
-  const activeChips = [
-    ...selectedCategories.map((v) => ({ label: v, onRemove: () => toggleItem(selectedCategories, setSelectedCategories, v) })),
-    ...selectedManufacturers.map((v) => ({ label: v, onRemove: () => toggleItem(selectedManufacturers, setSelectedManufacturers, v) })),
-    ...selectedStatuses.map((v) => ({ label: v.replace('_', ' '), onRemove: () => toggleItem(selectedStatuses, setSelectedStatuses, v) })),
-    ...selectedForms.map((v) => ({ label: v, onRemove: () => toggleItem(selectedForms, setSelectedForms, v) })),
-    ...(inStockOnly ? [{ label: 'In Stock Only', onRemove: () => setInStockOnly(false) }] : []),
-    ...(minSavingsPct > 0 ? [{ label: `${minSavingsPct}%+ below MRP`, onRemove: () => setMinSavingsPct(0) }] : []),
-  ]
-
-  const essentials = medicines.filter((m) => m.status === 'in_stock').slice(0, 7)
-  const selfCare = medicines.filter((m) => ['Dermatology', 'Vitamins & Ortho', 'Gastro & Acidity'].includes(m.category))
-  const devicesShelf = medicines.filter((m) => ['Surgical / ICU', 'Respiratory', 'Fever & Pain'].includes(m.category))
-  const diabetesCardiac = medicines.filter((m) => ['Diabetes', 'Cardiac Care'].includes(m.category))
-
-  const filterContent = (
-    <FilterPanelContent
-      selectedCategories={selectedCategories}
-      toggleCategory={(v) => toggleItem(selectedCategories, setSelectedCategories, v)}
-      selectedManufacturers={selectedManufacturers}
-      toggleManufacturer={(v) => toggleItem(selectedManufacturers, setSelectedManufacturers, v)}
-      selectedStatuses={selectedStatuses}
-      toggleStatus={(v) => toggleItem(selectedStatuses, setSelectedStatuses, v)}
-      inStockOnly={inStockOnly}
-      setInStockOnly={setInStockOnly}
-      selectedForms={selectedForms}
-      toggleForm={(v) => toggleItem(selectedForms, setSelectedForms, v)}
-      maxPrice={maxPrice}
-      setMaxPrice={setMaxPrice}
-      minSavingsPct={minSavingsPct}
-      setMinSavingsPct={setMinSavingsPct}
-      searchQuery={searchQuery}
-      setSearchQuery={setSearchQuery}
-      medicines={medicines}
-      onClearAll={handleClearAll}
-    />
+  const featuredMedicines = useMemo(
+    () => medicines.filter((m) => m.status === 'in_stock').slice(0, 8),
+    [medicines]
   )
 
+  const handleSearchSubmit = (e) => {
+    e.preventDefault()
+    navigate('/categories', {
+      state: { search: searchQuery, ts: Date.now() },
+    })
+  }
+
+  const openCategoryPage = (cat) => {
+    setSelectedCategory?.(cat || 'All')
+    navigate('/categories', {
+      state: { category: cat || 'All', ts: Date.now() },
+    })
+  }
+
+  const whatsappUrl = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(
+    lang === 'hi'
+      ? `नमस्ते ${store.name}, मैं आपकी वेबसाइट पर उपलब्धता जांचकर काउंटर पर (शेड्यूल H/H1 हेतु वैध प्रिस्क्रिप्शन के साथ) पूछताछ हेतु आना चाहता/चाहती हूँ।`
+      : `Hello ${store.name}, I checked your weekly verified website stock and would like to inquire about in-store counter availability (bringing a valid prescription for Schedule H/H1 items).`
+  )}`
+
   return (
-    <main>
-      {/* 1. Ice Mint #DCF7F1 — 3 Floating Compliance & Pharmacist Boxes (NO startup modal blocking!) */}
+    <main className="bg-white">
+      {/* 1. Calm Above-the-Fold Compliance Verification Strip (Form 20/21, GSTIN, Arvind Mishra photo, UPPC ID, Retail/Hospital toggle, 22/17/3/2 bar) */}
       <ComplianceBento
         store={store}
         counts={counts}
@@ -288,7 +110,10 @@ export function Home({
         onOpenQrQuick={onOpenQrQuick}
       />
 
-      {/* 2. Deep Navy-Teal — Split Command Hero (Kinetic Banner + Live Quick Stock Checker) */}
+      {/* Seamless scalloped shop-awning divider between white/mint verification strip and Deep Teal Hero */}
+      <ScallopedAwning />
+
+      {/* 2. Calm Split Hero Banner (Directional Carousel + Live Quick Stock Checker w/ Skeleton Handoff) */}
       <SplitCommandHero
         store={store}
         medicines={medicines}
@@ -297,297 +122,289 @@ export function Home({
         onSelectMedicine={onSelectMedicine}
       />
 
-      {/* 3. Soft Cloud #F2F6FA — 3-Action Bar + Continuous Red Compliance Ribbon + 3 Non-Promo Category Poster Cards */}
-      <CounterRibbonBand
-        store={store}
-        onOpenQrQuick={onOpenQrQuick}
-        onSelectCategory={(cat) => setSelectedCategory(cat)}
-      />
+      {/* 3. Unified Search, Freshness & Inline 4-Button Action Row (STRICTLY NORMAL FLOW — zero overlap!) */}
+      <section className="relative isolate overflow-x-clip bg-[#F8FAFC] border-b border-slate-200 py-8 md:py-10">
+        <DoodleWallpaper color="#0D9488" opacity={0.07} parallax={16} />
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 space-y-5">
+          {/* Unified White Search Bar */}
+          <form
+            onSubmit={handleSearchSubmit}
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 bg-white rounded-2xl border border-slate-200 shadow-sm p-2"
+          >
+            <div className="flex items-center gap-2.5 flex-1 px-3 py-1.5">
+              <Search className="w-4 h-4 text-[#0D9488] shrink-0" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={lang === 'hi' ? 'ब्रांड या साल्ट खोजें…' : 'Search brand or salt...'}
+                className="w-full bg-transparent text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              className="px-5 py-2.5 rounded-xl bg-[#0F5C59] hover:bg-[#0D9488] text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap cursor-pointer"
+            >
+              {lang === 'hi' ? 'दवा खोजें' : 'Find a medicine'}
+            </button>
+          </form>
 
-      {/* 4. Pure White #FFFFFF — 7-Day Verification Pulse + Department Rings FIRST -> Top Categories */}
-      <section className="bg-white">
-        <VerificationPulseStrip auditLog={auditLog} />
-        <DepartmentPlatterBand onSelectCategory={(cat) => setSelectedCategory(cat)} />
-        <TopCategoriesGrid onSelectCategory={(cat) => setSelectedCategory(cat)} />
-      </section>
-
-      {/* 5. Midnight Pine #0B3D3A — Interactive PTR vs. PTC vs. MRP Bill Decoder */}
-      <BillDecoderBand medicines={medicines} />
-
-      {/* 6. Ocean Cobalt Rounded Shelf — Weekly Audit Countdown Shelf */}
-      <PriceWatchBand medicines={medicines} onSelectMedicine={onSelectMedicine} />
-
-      {/* 7. Warm Alabaster #F3EFE6 — Salt-to-Brand Comparator + Popular Brands + Forest Sage Shelf */}
-      <AlabasterShowcaseBand onSelectManufacturer={(m) => setSelectedManufacturers([m])}>
-        <SaltComparatorBand medicines={medicines} mode={mode} onSelectMedicine={onSelectMedicine} />
-        <ColoredShelf
-          title="Popular Counter Essentials"
-          subtitle="Verified in-stock daily medicines ready for walk-in billing"
-          badge="Popular Essentials"
-          medicines={essentials}
-          mode={mode}
-          counterIds={counterIds}
-          onToggleSave={onToggleSave}
-          onSelectMedicine={onSelectMedicine}
-          containerClass="band-forest-sage"
-        />
-      </AlabasterShowcaseBand>
-
-      {/* 8. Soft Blush #FDF2F8 -> Deep Rose #9D174D Shelf: Personal & Self Care */}
-      <section id="self-care" className="relative isolate overflow-x-clip bg-[#FDF2F8] py-8 md:py-10 scroll-mt-[118px]">
-        <DoodleWallpaper color="#DB2777" opacity={0.11} parallax={16} />
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <ColoredShelf
-            title="Personal, Derma & Self Care"
-            subtitle="Skin, vitamins, bone health & acidity relief lines"
-            badge="Self Care"
-            medicines={selfCare}
-            mode={mode}
-            counterIds={counterIds}
-            onToggleSave={onToggleSave}
-            onSelectMedicine={onSelectMedicine}
-            containerClass="bg-[#9D174D]"
-          />
-        </div>
-      </section>
-
-      {/* 9. Soft Sky #EAF4FE -> Cyan-Blue #0369A1 Shelf: Health Devices & Surgical */}
-      <section id="devices-surgical" className="relative isolate overflow-x-clip bg-[#EAF4FE] py-8 md:py-10 scroll-mt-[118px]">
-        <DoodleWallpaper color="#0284C7" opacity={0.12} parallax={16} />
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <ColoredShelf
-            title="Health Devices, Inhalers & Surgical"
-            subtitle="Hospital vials, respiratory inhalers & transparent PTR/PTC rates"
-            badge="Devices & Surgical"
-            medicines={devicesShelf}
-            mode="hospital"
-            counterIds={counterIds}
-            onToggleSave={onToggleSave}
-            onSelectMedicine={onSelectMedicine}
-            containerClass="bg-[#0369A1]"
-          />
-        </div>
-      </section>
-
-      {/* 10. Soft Lavender #F3F0FA -> Deep Plum #3B2F63 Shelf: Diabetes & Cardiac Care */}
-      <section id="diabetes-cardiac" className="relative isolate overflow-x-clip bg-[#F3F0FA] py-8 md:py-10 scroll-mt-[118px]">
-        <DoodleWallpaper color="#6D28D9" opacity={0.12} parallax={16} />
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <ColoredShelf
-            title="Diabetes & Cardiac Care"
-            subtitle="Chronic therapy essentials including 2°C–8°C cold-chain insulin pens"
-            badge="Chronic Care"
-            medicines={diabetesCardiac}
-            mode="hospital"
-            counterIds={counterIds}
-            onToggleSave={onToggleSave}
-            onSelectMedicine={onSelectMedicine}
-            containerClass="band-plum-indigo"
-          />
-        </div>
-      </section>
-
-      {/* 11. Warm Peach-Cream + Amber Doodles: Dosage/Concern Rings, Store Spotlight, Manufacturer Marquee & Reverse Concern Ticker */}
-      <DosageConcernsBand onSelectForm={(f) => setSelectedForms([f])} onSelectConcern={(cat) => setSelectedCategory(cat)} />
-      <StoreSpotlight store={store} onOpenQrQuick={onOpenQrQuick} />
-      <ManufacturerMarquee
-        selectedManufacturer={selectedManufacturers[0] || 'All'}
-        onSelectManufacturer={(m) => setSelectedManufacturers(m === 'All' ? [] : [m])}
-      />
-      <HealthConcernTicker onSelectConcern={(cat) => setSelectedCategory(cat)} />
-
-      {/* 12. Cool Slate Gray #E6ECF2 + Clearly Visible Steel-Teal Doodles: Full Catalog + Filters */}
-      <section
-        id="catalog-section"
-        className="relative isolate overflow-x-clip bg-[#E6ECF2] py-9 md:py-12 scroll-mt-[120px]"
-        aria-label="Full Medicine Catalog Explorer"
-      >
-        <DoodleWallpaper color="#0F766E" opacity={0.13} parallax={22} />
-
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <div className="rounded-2xl bg-white border border-[#E2E8F0] shadow-card p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F172A]">
-                {t('catalogHeading')}
-              </h2>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#DCF7F1] border border-[#99F6E4] text-[#066A63] text-xs font-bold tnum">
-                <RollingNumber value={filteredMedicines.length} /> {t('skus')}
+          {/* Freshness Bar + Inline 4-Button Action Row */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F5C59]">
+                <Clock className="w-3.5 h-3.5 text-[#0D9488]" />
+                {lang === 'hi' ? 'स्टॉक अंतिम अपडेट:' : 'Stock last updated:'}
               </span>
-              {isSkeleton && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0D9488]">
-                  <RefreshCw className="w-3 h-3 animate-spin" /> Syncing…
-                </span>
-              )}
+              <span className="font-mono font-bold text-[#0F172A] tnum">
+                {counts.inStock}/{counts.total} In Stock · {formatDisplayDate(store.lastUpdatedAt)}
+              </span>
+              <Link
+                to="/categories"
+                className="inline-flex items-center gap-1 font-bold text-[#0D9488] hover:underline"
+              >
+                <span>{lang === 'hi' ? 'स्टॉक देखें' : 'View stock'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+              <a
+                href={`tel:${store.phone.replace(/\s+/g, '')}`}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#0D9488] text-xs font-bold text-[#0F172A] transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#0D9488]" />
+                <span>{lang === 'hi' ? 'कॉल डेस्क' : 'Call Desk'}</span>
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#16A34A] text-xs font-bold text-[#0F172A] transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-[#16A34A]" />
+                <span>WhatsApp</span>
+              </a>
+              <Link
+                to="/location"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#1D4ED8] text-xs font-bold text-[#0F172A] transition-colors"
+              >
+                <Navigation className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                <span>{lang === 'hi' ? 'रास्ता देखें' : 'Directions'}</span>
+              </Link>
               <button
                 type="button"
-                onClick={() => setMobileFilterOpen(true)}
-                className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0D9488] text-white text-xs font-bold"
+                onClick={onOpenQrQuick}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F5C59] hover:bg-[#0D9488] text-white text-xs font-bold transition-colors cursor-pointer"
               >
-                <Filter className="w-3.5 h-3.5" /> {t('filters')} {activeChips.length > 0 && `(${activeChips.length})`}
+                <QrCode className="w-3.5 h-3.5" />
+                <span>{lang === 'hi' ? 'काउंटर QR' : 'Counter QR'}</span>
               </button>
-
-              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold text-[#334155]">
-                <ArrowUpDown className="w-3.5 h-3.5 text-ink-400" />
-                <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-transparent focus:outline-none">
-                  <option value="relevance">Relevance</option>
-                  <option value="savings">% Below MRP (High–Low)</option>
-                  <option value="price_asc">Price: Low to High</option>
-                  <option value="price_desc">Price: High to Low</option>
-                  <option value="name_asc">Name A–Z</option>
-                </select>
-              </label>
-
-              <ElasticTabGroup
-                tabs={[
-                  { id: 'grid', label: t('grid'), icon: LayoutGrid },
-                  { id: 'table', label: t('table'), icon: Table2 },
-                ]}
-                activeId={viewMode}
-                onChange={setViewMode}
-                pillClassName="bg-white rounded-lg shadow-sm"
-                trackClassName="bg-[#F1F5F9] border border-[#E2E8F0] rounded-xl p-1"
-                activeTextClass="text-[#066A63]"
-                inactiveTextClass="text-[#475569]"
-                tabClassName="px-2.5 py-1 text-xs font-semibold rounded-lg"
-              />
             </div>
           </div>
 
-          {activeChips.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              {activeChips.map((chip) => (
-                <button
-                  key={chip.label}
-                  type="button"
-                  onClick={chip.onRemove}
-                  className="px-2.5 py-1 rounded-full bg-white border border-[#99F6E4] text-[#066A63] text-[11px] font-bold shadow-sm"
-                >
-                  {chip.label} ×
-                </button>
-              ))}
-              <button type="button" onClick={handleClearAll} className="text-[11px] font-bold text-[#DB2777] hover:underline ml-1">
-                {t('clearAll')}
-              </button>
-            </div>
-          )}
+          {/* 4. Patient-Safe <SmartInsightBar/> (ZERO revenue/profit figures on public pages!) */}
+          <SmartInsightBar
+            variant="patient"
+            counts={counts}
+            store={store}
+          />
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <aside className="hidden lg:block lg:col-span-3 self-start rounded-2xl bg-white border border-[#E2E8F0] shadow-card p-5 lg:sticky lg:top-[128px] lg:max-h-[calc(100vh-148px)] lg:overflow-y-auto">
-              {filterContent}
-            </aside>
-
-            <div className="lg:col-span-9 space-y-4">
-              <AnimatePresence mode="wait">
-                {isSkeleton ? (
-                  <motion.div key={`skel-${viewMode}-${safePage}`} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                    {viewMode === 'grid' ? <CatalogSkeletonGrid count={Math.min(8, paginatedMedicines.length || 8)} /> : <CatalogSkeletonTable rows={6} />}
-                  </motion.div>
-                ) : filteredMedicines.length === 0 ? (
-                  <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-2xl bg-white border border-[#E2E8F0] p-10 text-center space-y-3">
-                    <SearchX className="w-8 h-8 text-ink-400 mx-auto" />
-                    <h3 className="font-display text-base font-bold text-[#0F172A]">No medicines match</h3>
-                    <button type="button" onClick={handleClearAll} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-bold">
-                      <RotateCcw className="w-3.5 h-3.5" /> Reset Filters
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key={`data-${viewMode}-${mode}-${safePage}`}
-                    initial={{ opacity: 0.72 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.28 }}
-                    className="relative space-y-4 overflow-hidden rounded-2xl"
-                  >
-                    <motion.div
-                      key={`wipe-${viewMode}-${mode}-${safePage}-${selectedCategories.join(',')}-${sortBy}`}
-                      aria-hidden="true"
-                      initial={{ x: '-115%' }}
-                      animate={{ x: '125%' }}
-                      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                      className="pointer-events-none absolute inset-y-0 w-2/3 z-30 bg-gradient-to-r from-transparent via-white/70 to-transparent -skew-x-12"
-                    />
-                    {viewMode === 'grid' ? (
-                      <div className="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-4">
-                        {paginatedMedicines.map((med, idx) => (
-                          <MedicineCard
-                            key={med.id}
-                            medicine={med}
-                            mode={mode}
-                            saved={counterIds.has(med.id)}
-                            onToggleSave={onToggleSave}
-                            onCheckAvailability={onSelectMedicine}
-                            index={idx}
-                          />
-                        ))}
-                      </div>
-                    ) : (
-                      <MedicineTable
-                        medicines={paginatedMedicines}
-                        mode={mode}
-                        counterIds={counterIds}
-                        onToggleSave={onToggleSave}
-                        onCheckAvailability={onSelectMedicine}
-                        altCountMap={altCountMap}
-                      />
-                    )}
-
-                    {totalPages > 1 && (
-                      <div className="rounded-2xl bg-white border border-[#E2E8F0] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="text-[#475569] tnum">Page <strong>{safePage}</strong> of <strong>{totalPages}</strong> ({filteredMedicines.length} SKUs)</span>
-                        <div className="inline-flex items-center gap-1.5">
-                          <button type="button" disabled={safePage <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))} className="px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-white font-semibold disabled:opacity-40 inline-flex items-center gap-1">
-                            <ChevronLeft className="w-3.5 h-3.5" /> Prev
-                          </button>
-                          {Array.from({ length: totalPages }).map((_, i) => (
-                            <button key={i} type="button" onClick={() => setPage(i + 1)} className={`w-7 h-7 rounded-lg font-mono font-bold ${safePage === i + 1 ? 'bg-[#0D9488] text-white' : 'border border-[#E2E8F0] bg-white text-[#475569]'}`}>
-                              {i + 1}
-                            </button>
-                          ))}
-                          <button type="button" disabled={safePage >= totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))} className="px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-white font-semibold disabled:opacity-40 inline-flex items-center gap-1">
-                            Next <ChevronRight className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* Animated Mother & Child Care Card + 3-Step Strip (eliminates blank gap below pagination!) */}
-              <FamilyCareCard
-                store={store}
-                onBrowseMomBaby={() => {
-                  setSelectedCategories([])
-                  setSelectedStatuses(['in_stock'])
-                  document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' })
-                }}
-              />
-            </div>
+      {/* 5. Salt-to-Brand Comparator Card (Clean Teal-to-Cobalt Split Feel) */}
+      <section className="relative isolate overflow-x-clip bg-white py-12 md:py-14 border-b border-slate-200">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6">
+          <div className="rounded-3xl bg-gradient-to-br from-[#F0FDFA] via-white to-[#EFF6FF] border border-slate-200/80 p-5 sm:p-8 shadow-sm">
+            <SaltComparatorBand
+              medicines={medicines}
+              mode={mode}
+              onSelectMedicine={onSelectMedicine}
+            />
           </div>
         </div>
       </section>
 
-      <MobileFilterSheet isOpen={mobileFilterOpen} onClose={() => setMobileFilterOpen(false)}>
-        {filterContent}
-      </MobileFilterSheet>
+      {/* 6. 3 Solid Non-Promo Category Poster Cards */}
+      <section className="relative isolate overflow-x-clip bg-[#F8FAFC] py-10 md:py-12 border-b border-slate-200">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+          {[
+            {
+              title: lang === 'hi' ? 'स्वास्थ्य उपकरण व मॉनिटर' : 'Health Devices & Monitors',
+              sub: lang === 'hi' ? 'MRP बनाम PTC काउंटर दरें देखें' : 'View MRP vs. PTC Counter Rates',
+              bg: 'bg-[#0F5C59]',
+              icon: Stethoscope,
+              cat: 'Surgical / ICU',
+            },
+            {
+              title: lang === 'hi' ? 'ऑर्थोपेडिक व सपोर्ट्स' : 'Orthopedics & Supports',
+              sub: lang === 'hi' ? 'डेस्क पर उपलब्ध साइज़ जांचें' : 'Check Available Sizes at Desk',
+              bg: 'bg-[#1E3A8A]',
+              icon: Bone,
+              cat: 'Vitamins & Ortho',
+            },
+            {
+              title: lang === 'hi' ? 'आयुर्वेद व दैनिक वेलनेस' : 'Ayurveda & Daily Wellness',
+              sub: lang === 'hi' ? 'साप्ताहिक सत्यापित स्टॉक देखें' : 'Browse Weekly Verified Stock',
+              bg: 'bg-[#0F172A]',
+              icon: Leaf,
+              cat: 'Gastro & Acidity',
+            },
+          ].map((card, idx) => {
+            const Icon = card.icon
+            return (
+              <motion.button
+                key={card.title}
+                type="button"
+                initial={{ opacity: 0.4, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 'some' }}
+                transition={{ delay: idx * 0.06, duration: 0.4 }}
+                whileHover={{ y: -4 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => openCategoryPage(card.cat)}
+                className={`${card.bg} rounded-2xl text-white p-6 text-left shadow-sm hover:shadow-cardHover flex items-center justify-between gap-4 transition-all cursor-pointer`}
+              >
+                <div className="space-y-1.5">
+                  <div className="font-display text-lg font-extrabold leading-tight">
+                    {card.title}
+                  </div>
+                  <div className="text-xs text-white/80 font-medium">{card.sub}</div>
+                </div>
+                <span className="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+                  <Icon className="w-6 h-6" />
+                </span>
+              </motion.button>
+            )
+          })}
+        </div>
+      </section>
 
-      {/* 13. Midnight Slate #0F172A — Health & Wellness Videos */}
-      <WellnessVideosBand onWatchVideo={onWatchVideo} />
+      {/* 7. Calm Moving Categories Strip (50s-65s GPU marquee, zero Play/Pause!) + Concentric Platter + Top Categories + 360° Rings */}
+      <HealthConcernTicker onSelectConcern={openCategoryPage} />
+      <DepartmentPlatterBand onSelectCategory={openCategoryPage} />
+      <TopCategoriesGrid onSelectCategory={openCategoryPage} />
+      <DosageConcernsBand
+        onSelectForm={() => openCategoryPage('All')}
+        onSelectConcern={openCategoryPage}
+      />
 
-      {/* 14. Crisp White #FFFFFF — Health News & Safety Alerts */}
-      <HealthNewsBand onReadArticle={onReadArticle} />
+      {/* 8. Featured Medicines Shelf (3D Flipping <MedicineCard/>) + View All Medicines → */}
+      <section className="relative isolate overflow-x-clip bg-white py-12 md:py-16 border-b border-slate-200">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#0D9488]">
+                {lang === 'hi' ? 'साप्ताहिक सत्यापित स्टॉक' : 'Weekly Verified Counter Stock'}
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight mt-0.5">
+                {lang === 'hi' ? 'प्रमुख उपलब्ध दवाइयाँ' : 'Featured Medicines in Stock'}
+              </h2>
+            </div>
 
-      {/* 15. Butter-Cream #FEF4D8 — In Season Winter Care */}
-      <InSeasonBand onReadArticle={onReadArticle} />
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Scroll shelf left"
+                onClick={() => shelfRef.current?.scrollBy({ left: -320, behavior: 'smooth' })}
+                className="w-9 h-9 rounded-full border border-slate-200 hover:border-[#0D9488] text-slate-600 flex items-center justify-center cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Scroll shelf right"
+                onClick={() => shelfRef.current?.scrollBy({ left: 320, behavior: 'smooth' })}
+                className="w-9 h-9 rounded-full border border-slate-200 hover:border-[#0D9488] text-slate-600 flex items-center justify-center cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+              <Link
+                to="/categories"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F0FDFA] hover:bg-[#CCFBF1] border border-[#99F6E4] text-[#0F5C59] text-xs font-bold transition-colors"
+              >
+                <span>{lang === 'hi' ? 'सभी दवाइयाँ देखें' : 'View All Medicines'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
 
-      {/* 16. Cool Periwinkle #E6EFFE — Pharmacist & Specialist Speak */}
-      <SpecialistSpeakBand onReadArticle={onReadArticle} />
+          <div
+            ref={shelfRef}
+            className="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar py-2 snap-x"
+          >
+            {featuredMedicines.map((med, i) => (
+              <div key={med.id} className="w-[172px] sm:w-[258px] shrink-0 snap-start">
+                <MedicineCard
+                  medicine={med}
+                  mode={mode}
+                  saved={counterIds.has(med.id)}
+                  onToggleSave={onToggleSave}
+                  onCheckAvailability={onSelectMedicine}
+                  index={i}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {/* 17. Circulars Bar + Know More Accordion */}
+      {/* Interactive PTR vs. PTC vs. MRP Bill Decoder (Delayed two-stage liquid wave fill!) */}
+      <BillDecoderBand medicines={medicines} />
+
+      {/* 9. 3-Step Walk-In Guide + StoreSpotlight (Skeleton Handoff + Full-width Map) */}
+      <section className="bg-[#F8FAFC] pt-12 pb-2 border-t border-slate-200">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            {
+              step: '01',
+              icon: ShieldCheck,
+              title: lang === 'hi' ? 'साप्ताहिक स्टॉक व साल्ट देखें' : 'Check Weekly Verified Stock & Salt Prices',
+              sub: lang === 'hi' ? 'आने से पहले MRP/PTC और उपलब्धता जांचें।' : 'Inspect live ERP availability and generic salt rates before visiting.',
+            },
+            {
+              step: '02',
+              icon: FileCheck2,
+              title: lang === 'hi' ? 'वैध प्रिस्क्रिप्शन साथ लाएँ' : 'Bring Valid Prescription for Sch H / H1',
+              sub: lang === 'hi' ? 'शेड्यूल H/H1 दवाओं हेतु मूल पर्ची अनिवार्य है।' : 'Prescription medicines are dispensed strictly in person against valid Rx.',
+            },
+            {
+              step: '03',
+              icon: ReceiptIndianRupee,
+              title: lang === 'hi' ? 'काउंटर पर बैच, एक्सपायरी व GST बिल' : 'Verify Batch, Expiry & GST Bill at Counter',
+              sub: lang === 'hi' ? 'हज़रतगंज डेस्क पर पारदर्शी प्रिंटेड बिल प्राप्त करें।' : 'Receive printed batch/expiry GST billing directly at Hazratganj Desk 1.',
+            },
+          ].map((s) => {
+            const Icon = s.icon
+            return (
+              <div
+                key={s.step}
+                className="rounded-2xl bg-white border border-slate-200 p-5 flex items-start gap-3.5 shadow-sm"
+              >
+                <span className="w-10 h-10 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] text-[#0F5C59] flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5" />
+                </span>
+                <div>
+                  <div className="font-mono text-[10px] font-bold text-[#0D9488] uppercase">
+                    Step {s.step}
+                  </div>
+                  <h3 className="font-display text-sm font-extrabold text-[#0F172A] mt-0.5">
+                    {s.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">{s.sub}</p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      <StoreSpotlight store={store} onOpenQrQuick={onOpenQrQuick} />
+
+      {/* FAQs */}
+      <FaqSection store={store} />
+
+      {/* Circulars Bar + Know More Accordion */}
       <CircularsAccordionBar store={store} />
     </main>
   )

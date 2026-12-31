@@ -1,0 +1,13 @@
+SKU,Brand_Name,Generic_Salt,Manufacturer,Category,Schedule,Pack_Size,Batch_No,Expiry_Date,PTR,PTC,MRP,Stock_Qty,Reorder_Level,Units_Sold_30d
+MED-1001,Dolo-650 Tablet,Paracetamol / Acetaminophen (650mg),Micro Labs,Fever & Pain,OTC,Strip of 15 tablets,DL65-24K9,08/2028,24.15,29.50,33.90,260,40,190
+MED-1003,Augmentin 625 Duo,Amoxycillin (500mg) + Clavulanic Acid (125mg),GSK India,Antibiotics,Sch H,Strip of 10 tablets,AUG26-041,06/2028,162.80,196.00,223.40,95,25,70
+MED-1004,Moxikind-CV 625,Amoxycillin (500mg) + Clavulanic Acid (125mg),Mankind Pharma,Antibiotics,Sch H,Strip of 10 tablets,MKV-9914A,04/2028,121.50,195.00,182.00,20,25,52
+MED-1005,Azee 500 Tablet,Azithromycin (500mg),Cipla,Antibiotics,Sch H,Strip of 5 tablets,,01/2029,92.40,114.00,132.50,80,25,65
+MED-1006,Pan-D Capsule PR,Pantoprazole (40mg) + Domperidone (30mg SR),Alkem Labs,Gastro & Acidity,Sch H,Strip of 15 capsules,PND-2644T,09/2028,148.20,185.00,215.00,-5,35,142
+MED-1006,Pan-D Capsule PR,Pantoprazole (40mg) + Domperidone (30mg SR),Alkem Labs,Gastro & Acidity,Sch H,Strip of 15 capsules,PND-2644T,09/2028,148.20,185.00,215.00,190,35,140
+MED-1007,Pantocid DSR Capsule,Pantoprazole (40mg) + Domperidone (30mg SR),Sun Pharma,,Sch H,Strip of 15 capsules,PTD-8812X,05/2028,,199.00,229.00,18,25,60
+MED-1008,Telma 40 Tablet,Telmisartan (40mg),Glenmark,Cardiac Care,Sch H,Strip of 30 tablets,TLM-4018R,10/2028,174.60,215.00,249.50,145,30,88
+MED-1009,Telmikind 40 Tablet,Telmisartan (40mg),Mankind Pharma,Cardiac Care,Sch H,Strip of 15 tablets,TMK-7703P,12/2028,62.40,82.00,98.00,170,30,112
+MED-1011,Storvas 10 Tablet,Atorvastatin (10mg),Sun Pharma,Cardiac Care,Sch H,Strip of 15 tablets,STR-2098L,07/2028,69.80,88.00,102.00,132,25,68
+MED-1012,Glycomet-GP 1,Glimepiride (1mg) + Metformin (500mg SR),USV Pvt Ltd,Diabetes,Sch H,Strip of 15 tablets,GGP-1142V,09/2028,101.40,124.00,146.00,162,30,104
+MED-1017,Shelcal 500 Tablet,Elemental Calcium (500mg) + Vitamin D3 (250 IU),Torrent Pharma,Vitamins & Ortho,OTC,Strip of 15 tablets,SHC-5531M,02/2029,102.00,126.00,146.50,220,35,134

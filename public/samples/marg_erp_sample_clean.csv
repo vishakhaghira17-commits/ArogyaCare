@@ -1,0 +1,23 @@
+SKU,Brand_Name,Generic_Salt,Manufacturer,Category,Schedule,Pack_Size,Batch_No,Expiry_Date,PTR,PTC,MRP,Stock_Qty,Reorder_Level,Units_Sold_30d
+MED-1001,Dolo-650 Tablet,Paracetamol / Acetaminophen (650mg),Micro Labs,Fever & Pain,OTC,Strip of 15 tablets,DL65-24K9,08/2028,24.15,29.50,33.90,248,40,185
+MED-1002,Calpol 650+ Tablet,Paracetamol / Acetaminophen (650mg),GSK India,Fever & Pain,OTC,Strip of 15 tablets,CP24-882B,11/2028,24.60,30.00,34.40,112,30,96
+MED-1003,Augmentin 625 Duo,Amoxycillin (500mg) + Clavulanic Acid (125mg),GSK India,Antibiotics,Sch H,Strip of 10 tablets,AUG26-041,06/2028,162.80,196.00,223.40,84,25,68
+MED-1004,Moxikind-CV 625,Amoxycillin (500mg) + Clavulanic Acid (125mg),Mankind Pharma,Antibiotics,Sch H,Strip of 10 tablets,MKV-9914A,04/2028,121.50,158.00,182.00,14,25,52
+MED-1005,Azee 500 Tablet,Azithromycin (500mg),Cipla,Antibiotics,Sch H,Strip of 5 tablets,AZ5-2610C,01/2029,92.40,114.00,132.50,96,25,74
+MED-1006,Pan-D Capsule PR,Pantoprazole (40mg) + Domperidone (30mg SR),Alkem Labs,Gastro & Acidity,Sch H,Strip of 15 capsules,PND-2644T,09/2028,148.20,185.00,215.00,194,35,142
+MED-1007,Pantocid DSR Capsule,Pantoprazole (40mg) + Domperidone (30mg SR),Sun Pharma,Gastro & Acidity,Sch H,Strip of 15 capsules,PTD-8812X,05/2028,161.00,199.00,229.00,9,25,61
+MED-1008,Telma 40 Tablet,Telmisartan (40mg),Glenmark,Cardiac Care,Sch H,Strip of 30 tablets,TLM-4018R,10/2028,174.60,215.00,249.50,138,30,88
+MED-1009,Telmikind 40 Tablet,Telmisartan (40mg),Mankind Pharma,Cardiac Care,Sch H,Strip of 15 tablets,TMK-7703P,12/2028,62.40,82.00,98.00,164,30,110
+MED-1010,Atorva 10 Tablet,Atorvastatin (10mg),Zydus Lifesciences,Cardiac Care,Sch H,Strip of 15 tablets,ATR-1055Z,03/2028,74.20,92.00,108.50,0,25,79
+MED-1011,Storvas 10 Tablet,Atorvastatin (10mg),Sun Pharma,Cardiac Care,Sch H,Strip of 15 tablets,STR-2098L,07/2028,69.80,88.00,102.00,120,25,66
+MED-1012,Glycomet-GP 1,Glimepiride (1mg) + Metformin (500mg SR),USV Pvt Ltd,Diabetes,Sch H,Strip of 15 tablets,GGP-1142V,09/2028,101.40,124.00,146.00,156,30,104
+MED-1013,Lantus SoloStar Pen,"Insulin Glargine (100 IU/ml, 3ml Disposable Pen)",Abbott India,Diabetes,Sch H,1 Pre-filled Pen (3 ml),LNT-3041C,02/2027,545.00,642.00,718.00,7,15,29
+MED-1014,Foracort 200 Inhaler,Budesonide (200mcg) + Formoterol (6mcg),Cipla,Respiratory,Sch H,120 Metered Doses,FRC-2090D,10/2028,368.50,438.00,498.00,42,15,34
+MED-1015,Benadryl DR Syrup,Dextromethorphan Hydrobromide (15mg/5ml),Abbott India,Respiratory,OTC,Bottle of 100 ml,BND-4429S,08/2028,98.60,122.00,142.00,78,20,58
+MED-1016,Omez-D Syrup,Aluminium Hydroxide + Magnesium Hydroxide + Simethicone,Dr. Reddy's,Gastro & Acidity,OTC,Bottle of 170 ml,OMZ-1724K,07/2028,94.50,118.00,138.00,63,20,45
+MED-1017,Shelcal 500 Tablet,Elemental Calcium (500mg) + Vitamin D3 (250 IU),Torrent Pharma,Vitamins & Ortho,OTC,Strip of 15 tablets,SHC-5531M,02/2029,102.00,126.00,146.50,210,35,132
+MED-1018,Neurobion Forte,Vitamin B1 + B2 + B3 + B5 + B6 + B12 (Mecobalamin),Lupin,Vitamins & Ortho,OTC,Strip of 30 tablets,NRB-9045G,01/2029,34.40,42.00,48.20,185,35,121
+MED-1019,Volini Pain Relief Gel,Diclofenac Diethylamine (1.16%) + Linseed Oil + Menthol,Sun Pharma,Fever & Pain,OTC,Tube of 75 g,VLN-7501J,06/2028,171.20,212.00,245.00,0,20,49
+MED-1020,Candid-B Cream,Clotrimazole (1% w/w) + Beclometasone (0.025% w/w),Glenmark,Dermatology,Sch H,Tube of 20 g,CND-2019W,11/2028,109.20,136.00,158.00,54,20,38
+MED-1021,Monocef 1g Injection,Ceftriaxone Sodium (1000mg IV/IM Vial),Alkem Labs,Surgical / ICU,Sch H1,1 Sterile Vial + Water,MNC-1042H,09/2028,46.80,59.00,72.50,36,15,44
+MED-1022,Pantop-IV 40mg Vial,Pantoprazole Sodium (40mg Lyophilized IV),Lupin,Surgical / ICU,Sch H,1 Single-Dose Vial,PNV-4088S,03/2027,36.20,47.00,58.00,48,15,52

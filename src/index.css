@@ -244,6 +244,14 @@
   will-change: transform;
 }
 
+/* Seamless scalloped shop-awning divider between white navbar and Deep Teal Hero */
+.scalloped-awning {
+  background-color: #0F5C59;
+  background-image: radial-gradient(circle at 50% 0%, #FFFFFF 12px, transparent 12.6px);
+  background-size: 28px 16px;
+  background-repeat: repeat-x;
+}
+
 /* 3D Two-Sided Flipping MedicineCard Helpers (Safari/iOS bleed-through proof) */
 .flip-perspective {
   perspective: 1200px;

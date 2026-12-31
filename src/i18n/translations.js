@@ -210,6 +210,8 @@ export const translations = {
     table: 'Table',
     filters: 'Filters',
     clearAll: 'Clear All',
+    navAuditTable: 'Audit Table',
+    navTransparency: 'PTR / PTC',
     skus: 'SKUs',
   },
   hi: {
@@ -358,6 +360,8 @@ export const translations = {
     table: 'तालिका',
     filters: 'फ़िल्टर',
     clearAll: 'सब हटाएँ',
+    navAuditTable: 'ऑडिट तालिका',
+    navTransparency: 'PTR / PTC',
     skus: 'दवाइयाँ',
   },
 }
