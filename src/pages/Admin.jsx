@@ -40,6 +40,7 @@ import {
   ImagePlus,
   ChevronDown,
   Trash2,
+  Info,
 } from 'lucide-react'
 import { compressImageToDataUrl } from '../context/StoreProfileContext'
 import { useLanguage } from '../context/LanguageContext'
@@ -67,7 +68,7 @@ import {
 import { QrStandeeCard } from '../components/QrPosterModal'
 
 const TABS = [
-  { id: 'upload', label: '1-Click CSV Upload', icon: UploadCloud },
+  { id: 'upload', label: 'Upload Stock (CSV)', icon: UploadCloud },
   { id: 'analytics', label: 'Offline Shop Analytics', icon: BarChart3 },
   { id: 'stock', label: 'Quick-Edit Stock', icon: Package },
   { id: 'profile', label: 'Licence & Pharmacist Photo', icon: Award },
@@ -438,7 +439,7 @@ export function Admin({
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-[#0D9488] text-xs font-bold text-slate-700 cursor-pointer"
             >
               <Download className="w-4 h-4 text-[#0D9488]" />
-              <span>Export CSV</span>
+              <span>Export Stock (.csv)</span>
             </button>
             <button
               type="button"
@@ -507,47 +508,32 @@ export function Admin({
       )}
 
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 space-y-6">
-        {/* TAB 1: 1-Click CSV Upload + Sanitization + Data Quality Checker */}
+        {/* TAB 1: Upload Stock (CSV) — Real Upload Clearly Separated From Demo Shortcuts */}
         {activeTab === 'upload' && (
           <div className="space-y-5">
             <div className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              {/* Clean Header + Auto-Safety Check Pill */}
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div>
                   <h2 className="font-display text-lg font-extrabold text-[#0F172A]">
-                    Sanitized ERP CSV Upload &amp; Validation
+                    Upload Inventory Spreadsheet (.csv)
                   </h2>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    Supports Marg ERP 9+, RetailGraph, Busy &amp; Tally exports. Automatically strips formula prefixes (<code className="font-mono">= + - @</code>) and HTML/script tags before import.
+                  <p className="text-xs text-slate-600 mt-0.5 max-w-2xl">
+                    Upload an exported CSV file from Marg ERP 9+, RetailGraph, Busy, or Tally to refresh counter stock and analytics.
                   </p>
                 </div>
 
-                {/* 3 One-Click Helper Buttons */}
-                <div className="flex flex-wrap gap-2">
-                  <a
-                    href="/samples/marg_erp_sample_clean.csv"
-                    download
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F0FDFA] hover:bg-[#CCFBF1] border border-[#99F6E4] text-[#0F5C59] text-xs font-bold transition-colors"
-                  >
-                    <Download className="w-3.5 h-3.5" /> Sample Marg CSV
-                  </a>
-                  <a
-                    href="/samples/marg_erp_sample_with_errors.csv"
-                    download
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] text-xs font-bold transition-colors"
-                  >
-                    <AlertTriangle className="w-3.5 h-3.5" /> Test CSV (5 Errors)
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleStress5000}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1E3A8A] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-colors cursor-pointer"
-                  >
-                    <Zap className="w-3.5 h-3.5" /> Test 5,000-Row Upload
-                  </button>
-                </div>
+                <span
+                  title="Strips leading = + - @ \t \r and HTML/script tags to prevent spreadsheet formula injection."
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F0FDFA] border border-[#99F6E4] text-[#0F5C59] text-[11px] font-bold self-start shrink-0 cursor-help"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#0D9488]" />
+                  <span>Auto-Safety Check On</span>
+                  <Info className="w-3 h-3 text-[#0D9488]/80" />
+                </span>
               </div>
 
-              {/* Dropzone */}
+              {/* TOP (Main Action): Big Dashed Upload Drop Zone ONLY */}
               <div
                 onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
                 onDragLeave={() => setIsDragging(false)}
@@ -557,10 +543,10 @@ export function Admin({
                   handleFile(e.dataTransfer.files?.[0])
                 }}
                 onClick={() => fileInputRef.current?.click()}
-                className={`rounded-2xl border-2 border-dashed p-8 text-center transition-colors cursor-pointer ${
+                className={`rounded-2xl border-2 border-dashed p-9 sm:p-10 text-center transition-colors cursor-pointer ${
                   isDragging
                     ? 'border-[#0D9488] bg-[#F0FDFA]'
-                    : 'border-slate-300 bg-slate-50 hover:border-[#0D9488]'
+                    : 'border-slate-300 bg-slate-50/70 hover:border-[#0D9488] hover:bg-[#F0FDFA]/40'
                 }`}
               >
                 <input
@@ -570,12 +556,12 @@ export function Admin({
                   onChange={(e) => handleFile(e.target.files?.[0])}
                   className="hidden"
                 />
-                <FileSpreadsheet className="w-9 h-9 text-[#0D9488] mx-auto mb-2" />
-                <div className="font-display text-sm font-extrabold text-[#0F172A]">
-                  Drop your ERP <span className="font-mono">.csv</span> file here, or click to browse
+                <FileSpreadsheet className="w-10 h-10 text-[#0D9488] mx-auto mb-2.5" />
+                <div className="font-display text-sm sm:text-base font-extrabold text-[#0F172A]">
+                  Drop your .csv spreadsheet here — or click to browse
                 </div>
-                <div className="text-[11px] text-slate-500 mt-1">
-                  Sanitization active: strips leading <code className="font-mono">= + - @ \t \r</code> &amp; script tags against spreadsheet injection.
+                <div className="text-xs text-slate-500 mt-1">
+                  After selecting a file, your rows are checked automatically before anything saves.
                 </div>
               </div>
 
@@ -585,6 +571,61 @@ export function Admin({
                   <span>{fileError}</span>
                 </div>
               )}
+
+              {/* BOTTOM (Separate Subtle Evaluation Box — Zero Competing Primary CTA) */}
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-4 space-y-3">
+                <div className="text-xs font-extrabold text-slate-700">
+                  No spreadsheet handy? Try a demo test (optional)
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div className="rounded-xl bg-white border border-slate-200 p-3 flex flex-col justify-between gap-2">
+                    <a
+                      href="/samples/marg_erp_sample_clean.csv"
+                      download
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[#0D9488] bg-white hover:bg-[#F0FDFA] text-[#0F5C59] text-xs font-bold transition-colors"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download Clean Sample (.csv)</span>
+                    </a>
+                    <p className="text-[11px] text-slate-500 leading-snug">
+                      Saves 22 valid rows (0 errors). Drop it above to test a normal upload.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-white border border-slate-200 p-3 flex flex-col justify-between gap-2">
+                    <a
+                      href="/samples/marg_erp_sample_with_errors.csv"
+                      download
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[#D97706] bg-white hover:bg-[#FFFBEB] text-[#92400E] text-xs font-bold transition-colors"
+                    >
+                      <AlertTriangle className="w-3.5 h-3.5" />
+                      <span>Download Error-Test File (.csv)</span>
+                    </a>
+                    <p className="text-[11px] text-slate-500 leading-snug">
+                      Saves 12 rows with 5 deliberate mistakes so you can see the checker block them.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-white border border-slate-200 p-3 flex flex-col justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={handleStress5000}
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-slate-400 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      <Zap className="w-3.5 h-3.5 text-slate-700" />
+                      <span>Load 5,000 Demo Rows</span>
+                    </button>
+                    <p className="text-[11px] text-slate-500 leading-snug">
+                      No file needed — generates 5,000 rows right in your browser to test speed &amp; pagination.
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-[10.5px] text-slate-500">
+                  Demo shortcuts are included for project evaluation; in a real store deployment, only the upload box above would appear.
+                </p>
+              </div>
 
               {/* Column Mapping Preview + Automated Data Quality Checker */}
               {staged && validation && (
@@ -605,8 +646,13 @@ export function Admin({
 
                   {/* Mapping Overrides */}
                   <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3">
-                      Column Mapping Preview (Auto-Matched)
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        Column Mapping Preview (Auto-Matched)
+                      </div>
+                      <span className="text-[11px] text-slate-500">
+                        If a box shows <code className="font-mono text-slate-700">-- unmapped --</code>, click it to match your file&apos;s column name.
+                      </span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
                       {TARGET_FIELDS.slice(0, 10).map((f) => (
@@ -666,22 +712,38 @@ export function Admin({
 
                   {/* Confirm / Cancel */}
                   <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <ProgressButton
-                      state={importState}
-                      progress={importProgress}
-                      idleLabel={`Skip Bad Rows & Import Clean Data (${validation.cleanRows.length} rows)`}
-                      loadingLabel="Sanitizing & Importing…"
-                      successLabel="Imported Cleanly!"
-                      icon={CheckCircle2}
-                      onClick={handleConfirmImport}
-                      className="px-5 py-2.5 rounded-xl text-xs font-bold"
-                    />
+                    {validation.cleanRows.length === 0 ? (
+                      <button
+                        type="button"
+                        disabled
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-slate-200 text-slate-500 text-xs font-bold cursor-not-allowed"
+                      >
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>Import 0 Clean Rows</span>
+                      </button>
+                    ) : (
+                      <ProgressButton
+                        state={importState}
+                        progress={importProgress}
+                        idleLabel={`Import ${validation.cleanRows.length} Clean Rows`}
+                        loadingLabel="Checking & Importing…"
+                        successLabel="Imported Cleanly!"
+                        icon={CheckCircle2}
+                        onClick={handleConfirmImport}
+                        className="px-5 py-2.5 rounded-xl text-xs font-bold"
+                      />
+                    )}
+                    {validation.issues.length > 0 && (
+                      <span className="text-xs text-slate-500 font-medium">
+                        {validation.issues.length} flagged row{validation.issues.length === 1 ? '' : 's'} will be skipped
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => setStaged(null)}
                       className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
                     >
-                      Cancel
+                      Cancel (Make No Changes)
                     </button>
                   </div>
                 </div>
@@ -925,19 +987,21 @@ export function Admin({
                   className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:border-[#0D9488]"
                 />
               </div>
-              <HoldToConfirmButton
-                label="Hold to Reset Demo Data"
-                holdingLabel="Resetting…"
-                confirmedLabel="Reset!"
-                icon={RotateCcw}
-                variant="danger"
-                durationMs={900}
-                onConfirm={() => {
-                  onResetDemo?.()
-                  onNotify?.('Inventory & audit log reset to default 22 demo SKUs.')
-                }}
-                className="px-3.5 py-2 text-xs"
-              />
+              <div title="Undoes test uploads and edits">
+                <HoldToConfirmButton
+                  label="Press & Hold to Restore 22 Demo Items"
+                  holdingLabel="Restoring…"
+                  confirmedLabel="Restored!"
+                  icon={RotateCcw}
+                  variant="danger"
+                  durationMs={900}
+                  onConfirm={() => {
+                    onResetDemo?.()
+                    onNotify?.('Inventory & audit log restored to default 22 demo SKUs.')
+                  }}
+                  className="px-3.5 py-2 text-xs"
+                />
+              </div>
             </div>
 
             <div className="overflow-x-auto">
@@ -1244,7 +1308,7 @@ export function Admin({
                 onClick={() => exportInventoryToCsv(medicines)}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F5C59] text-white text-xs font-bold cursor-pointer"
               >
-                <Download className="w-4 h-4" /> Download Backup CSV
+                <Download className="w-4 h-4" /> Export Stock (.csv)
               </button>
             </div>
 
