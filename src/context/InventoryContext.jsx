@@ -33,12 +33,19 @@ export function InventoryProvider({ children }) {
     const raw = loadJSON(AUDIT_KEY, INITIAL_UPLOAD_AUDIT_LOG)
     if (!Array.isArray(raw)) return INITIAL_UPLOAD_AUDIT_LOG
     // Drop orphaned un-persisted 5,000-row demo entries when only 22 persisted SKUs reload after refresh
-    const cleaned = raw.filter(
-      (r) => !(
-        (String(r.fileName || '').includes('stress_test_5000') || String(r.fileName || '').includes('demo_marg_erp_5000')) &&
-        medicines.length < 1000
+    const cleaned = raw
+      .filter(
+        (r) => !(
+          (String(r.fileName || '').includes('stress_test_5000') || String(r.fileName || '').includes('demo_marg_erp_5000')) &&
+          medicines.length < 1000
+        )
       )
-    )
+      .map((r) => ({
+        ...r,
+        updatedBy: /super[\s_-]*admin/i.test(String(r.updatedBy || ''))
+          ? 'Store Owner (Demo)'
+          : r.updatedBy,
+      }))
     return cleaned.length > 0 ? cleaned : INITIAL_UPLOAD_AUDIT_LOG
   })
   const [persistenceNotice, setPersistenceNotice] = useState(null)

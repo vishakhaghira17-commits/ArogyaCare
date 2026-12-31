@@ -61,7 +61,7 @@ export function Footer({ store }) {
               <li><a href="/#catalog-section" className="hover:text-[#0A5C61]">20+ Medicines Explorer</a></li>
               <li><a href="/#price-watch" className="hover:text-[#0A5C61]">Weekly Price-Watch</a></li>
               <li><Link to="/health-corner" className="hover:text-[#0A5C61]">Health Corner Library</Link></li>
-              <li><Link to="/super-admin" className="hover:text-[#0A5C61]">Super-Admin Console</Link></li>
+              <li><Link to="/admin" className="hover:text-[#0A5C61]">Owner / Admin Panel</Link></li>
             </ul>
           </div>
 

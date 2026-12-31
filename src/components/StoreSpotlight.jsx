@@ -31,28 +31,26 @@ export function StoreSpotlight({ store, onOpenQrQuick }) {
     return () => window.clearTimeout(timer)
   }, [inView])
 
-  // Subtle viewport-center scroll-driven 3D tilt/lift (active on BOTH desktop and phones!)
+  // Subtle viewport-center 2D vertical lift (avoids 3D rotateX iframe clipping on mobile WebKit/Chrome!)
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
   })
-  const scrollRotateX = useTransform(scrollYProgress, [0, 0.5, 1], [3, 0, -2.5])
-  const scrollY = useTransform(scrollYProgress, [0, 0.5, 1], [14, 0, -10])
+  const scrollY = useTransform(scrollYProgress, [0, 0.5, 1], [12, 0, -8])
 
   return (
     <section
       ref={sectionRef}
       className="relative isolate overflow-x-clip bg-gradient-to-br from-[#FFF4E6] to-[#FFEDD5] bg-wa-pharmacy-warm border-y border-[#FED7AA]/80 py-5 sm:py-10"
       aria-label="Store spotlight banner"
-      style={{ perspective: 1200 }}
     >
       <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8">
         <motion.div
-          style={{ rotateX: scrollRotateX, y: scrollY }}
-          whileHover={{ y: -4, rotateX: 0.8 }}
-          whileTap={{ scale: 0.992 }}
+          style={{ y: scrollY }}
+          whileHover={{ y: -3 }}
+          whileTap={{ scale: 0.996 }}
           transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-          className="rounded-2xl sm:rounded-3xl bg-white border border-[#9DD4D0]/80 shadow-card hover:shadow-cardHover overflow-hidden min-h-[260px] sm:min-h-[340px] relative will-change-transform"
+          className="relative w-full rounded-2xl sm:rounded-3xl bg-white border border-[#9DD4D0]/80 shadow-card hover:shadow-cardHover overflow-hidden flex flex-col min-h-[260px] sm:min-h-[340px]"
         >
           <AnimatePresence mode="wait">
             {showSkeleton ? (
@@ -161,17 +159,21 @@ export function StoreSpotlight({ store, onOpenQrQuick }) {
                   </div>
                 </div>
 
-                {/* Right Map Preview Panel — FULL WIDTH edge-to-edge on mobile & desktop (no squish/scale clipping!) */}
-                <div className="lg:col-span-5 relative w-full h-[260px] sm:h-[300px] lg:h-full lg:min-h-[340px] bg-[#E6F4F3] border-t lg:border-t-0 lg:border-l border-ink-200 overflow-hidden">
-                  <iframe
-                    key={showSkeleton ? 'loading' : 'ready'}
-                    title="ArogyaCare Pharmacy Hazratganj Map"
-                    src={`https://maps.google.com/maps?q=${store.coordinates.lat},${store.coordinates.lng}&z=16&output=embed`}
-                    className="absolute inset-0 w-full h-full border-0 block"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 rounded-xl bg-white/95 backdrop-blur-md border border-ink-200 shadow-card px-3 py-2 flex items-center justify-between gap-2 text-[11px] z-10 pointer-events-none">
+                {/* Right Map Preview Panel — FULL WIDTH edge-to-edge on mobile & desktop, slim bar directly below */}
+                <div className="lg:col-span-5 relative w-full overflow-hidden flex flex-col border-t lg:border-t-0 lg:border-l border-ink-200 bg-white">
+                  <div className="relative w-full h-[240px] sm:h-[280px] md:flex-1 md:min-h-[260px] bg-slate-100 overflow-hidden">
+                    <iframe
+                      key={showSkeleton ? 'loading' : 'ready'}
+                      title="ArogyaCare Pharmacy Hazratganj Map"
+                      src={`https://maps.google.com/maps?q=${store.coordinates.lat},${store.coordinates.lng}&z=16&output=embed`}
+                      className="absolute inset-0 block w-full h-full border-0"
+                      style={{ width: '100%', height: '100%', border: 0 }}
+                      loading="lazy"
+                      allowFullScreen
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
+                  <div className="p-2.5 bg-white border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] shrink-0">
                     <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#0F172A] truncate">
                       <MapPin className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
                       <span className="truncate">Hazratganj · 26.8489°N, 80.9462°E</span>

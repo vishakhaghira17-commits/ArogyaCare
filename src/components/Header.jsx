@@ -211,13 +211,6 @@ export function Header({
               >
                 {lang === 'hi' ? 'एडमिन पैनल (Owner Panel)' : 'Owner Panel (/admin)'}
               </Link>
-              <Link
-                to="/super-admin"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-xl hover:bg-slate-50 text-[13px] text-[#1D4ED8]"
-              >
-                Super-Admin Console
-              </Link>
             </div>
           </motion.div>
         )}

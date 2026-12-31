@@ -1360,7 +1360,11 @@ export function Admin({
                         <td className="py-2.5 px-3 font-mono text-[11px] text-[#0F5C59]">{row.fileName}</td>
                         <td className="py-2.5 px-3 text-right font-mono font-bold text-[#15803D]">{row.skuCount}</td>
                         <td className="py-2.5 px-3 text-right font-mono font-bold text-[#991B1B]">{row.skippedCount || 0}</td>
-                        <td className="py-2.5 px-3 text-slate-700">{row.updatedBy}</td>
+                        <td className="py-2.5 px-3 text-slate-700">
+                          {/super[\s_-]*admin/i.test(String(row.updatedBy || ''))
+                            ? 'Store Owner (Demo)'
+                            : row.updatedBy}
+                        </td>
                       </tr>
                     ))}
                   </tbody>

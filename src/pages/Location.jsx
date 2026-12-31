@@ -127,7 +127,7 @@ export function Location({ store, userLocation, selectedLocation, setSelectedLoc
               </div>
             </div>
 
-            <div className="relative h-[380px] sm:h-[450px] bg-ink-100">
+            <div className="relative w-full h-[320px] sm:h-[450px] bg-ink-100 overflow-hidden">
               <iframe
                 key={mapProvider}
                 title={
@@ -136,8 +136,10 @@ export function Location({ store, userLocation, selectedLocation, setSelectedLoc
                     : 'ArogyaCare Pharmacy Google Maps Location'
                 }
                 src={mapProvider === 'osm' ? osmUrl : googleEmbedUrl}
-                className="w-full h-full border-0"
+                className="absolute inset-0 block w-full h-full border-0"
+                style={{ width: '100%', height: '100%', border: 0 }}
                 loading="lazy"
+                allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
               />
               <div className="absolute bottom-3 left-3 right-3 sm:right-auto rounded-xl bg-white/95 backdrop-blur-md border border-ink-200 shadow-popover px-3.5 py-2.5 flex items-center gap-3">

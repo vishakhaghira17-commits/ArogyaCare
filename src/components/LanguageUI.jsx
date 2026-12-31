@@ -46,13 +46,13 @@ export function LanguageToggle({ className = '', idSuffix = 'desktop' }) {
 }
 
 /**
- * Non-blocking Language Prompt shown on EVERY fresh load/reload (suppressed on /admin & /super-admin).
+ * Non-blocking Language Prompt shown on EVERY fresh load/reload (suppressed on /admin).
  * NO dark backdrop — Form 20/21 & Pharmacist photo remain completely visible on 360px mobile!
  */
 export function LanguagePrompt() {
   const { pathname } = useLocation()
   const { lang, setLang, showLangPrompt, closeLangPrompt } = useLanguage()
-  const suppressed = pathname.startsWith('/admin') || pathname.startsWith('/super-admin')
+  const suppressed = pathname.startsWith('/admin')
 
   return (
     <AnimatePresence>

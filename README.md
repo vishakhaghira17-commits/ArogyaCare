@@ -70,8 +70,7 @@ Tracks **walk-in counter activity only** (zero online sales) with interactive cr
 | `/health-corner` | Educational health library & safety alerts |
 | `/medicine/:id` | Individual medicine disclosure page |
 | `/location` | Hazratganj map, opening hours, directions & PIN/GPS distance estimate |
-| `/admin` | Owner Panel (`Upload Stock (CSV)`, `Offline Shop Analytics`, `Quick-Edit Stock`, `Licence & Pharmacist Photo`, `Audit Logs & Backup`) |
-| `/super-admin` | Demo multi-store compliance overview |
+| `/admin` | Owner / Admin Panel (`Upload Stock (CSV)`, `Offline Shop Analytics`, `Quick-Edit Stock`, `Licence & Pharmacist Photo`, `Audit Logs & Backup`) |
 
 ---
 

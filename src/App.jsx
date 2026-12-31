@@ -11,7 +11,6 @@ import { Home } from './pages/Home'
 import { MedicineDetail } from './pages/MedicineDetail'
 import { Location } from './pages/Location'
 import { Admin } from './pages/Admin'
-import { SuperAdmin } from './pages/SuperAdmin'
 import { HealthCorner } from './pages/HealthCorner'
 import { CategoriesHub } from './pages/CategoriesHub'
 import { Transparency } from './pages/Transparency'
@@ -302,7 +301,6 @@ function AppShell() {
               />
             }
           />
-          <Route path="/super-admin" element={<SuperAdmin onNotify={notify} />} />
         </Routes>
       </div>
 
