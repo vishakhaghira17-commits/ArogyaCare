@@ -144,6 +144,16 @@ npm run preview
 
 ---
 
+## Production Security Roadmap
+
+The Owner Panel is intentionally kept unlocked in this live portfolio demo because everything runs client-side on simulated sample data with no connected server or real inventory database. This lets recruiters and reviewers immediately test the 5,000-row CSV validation flow and offline Recharts analytics without hitting a login wall.
+
+For a real-world UP pharmacy deployment, inventory and admin access would move to a backend database with authentication and role-based access control (such as Supabase Auth with Row Level Security) instead of client-side or hardcoded passwords:
+- **Public counter visitors:** Read-only access to live stock, licence verification, and bilingual medicine lookup.
+- **Authenticated owners / pharmacists:** Restricted access to Marg ERP 9+ CSV uploads, inventory updates, audit-table controls, and internal PTR / PTC views.
+
+---
+
 ## Regulatory Disclaimer
 
 *Informational portal only — no online sale, payment, or delivery of medicines. Prices in this sample dataset are structured as counter-rate comparisons below printed MRP (DPCO, 2013 compliant where applicable). Real pharmacies adopting this template should verify final disclosures with their local District Drug Inspector under UP FSDA Circular `FSDA/OC/2026-27/3208`.*
